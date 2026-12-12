@@ -17,14 +17,14 @@
 */
 
 import ArenaEntity from "../Native/Arena";
-import GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 
 import Crasher from "../Entity/Shape/Crasher";
 import Pentagon from "../Entity/Shape/Pentagon";
 import Triangle from "../Entity/Shape/Triangle";
 import Square from "../Entity/Shape/Square";
 import AbstractShape from "../Entity/Shape/AbstractShape";
-import { removeFast } from "../util";
+import { removeFast } from "../MathUtils";
 
 /**
  * Used to balance out shape count in the arena, as well
@@ -33,7 +33,7 @@ import { removeFast } from "../util";
 
 export default class ShapeManager {
     /** Current game server */
-    protected game: GameServer;
+    protected game: GameContext;
     /** Arena whose shapes are being managed */
     protected arena: ArenaEntity;
     /** Stores all shapes */
