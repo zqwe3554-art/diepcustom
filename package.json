@@ -20,7 +20,8 @@
     "dev": "tsup --watch --onSuccess \"npm run check && npm run start\"",
     "docker:build": "docker build --tag diepcustom .",
     "docker:start": "docker run --pull never --rm --publish ${PORT:-8080}:8080 --env PORT=8080 --env DEV_PASSWORD_HASH --env SERVER_INFO --env NODE_ENV --init --interactive --tty diepcustom",
-    "docker": "npm run docker:build && npm run docker:start"
+    "docker": "npm run docker:build && npm run docker:start",
+    "build:offline": "tsup --config tsup.offline.config.ts"
   },
   "engines": {
     "node": ">=16.3"
