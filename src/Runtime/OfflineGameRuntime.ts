@@ -47,6 +47,8 @@ export default class OfflineGameRuntime implements GameContext {
     }
 
     /** No-op packet sink: offline play has no connected WebSocket clients. */
+    public broadcastMessage(_text: string, _color = 0x000000, _time = 5000, _id = ""): void { }
+
     public broadcast(): GameBroadcaster {
         const sink: GameBroadcaster = {
             u8: () => sink,
