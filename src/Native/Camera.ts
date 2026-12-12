@@ -72,7 +72,7 @@ export class CameraEntity extends Entity {
         }
 
         // Update stats available
-        const statIncrease = ClientCamera.calculateStatCount(level) - ClientCamera.calculateStatCount(previousLevel);
+        const statIncrease = CameraEntity.calculateStatCount(level) - CameraEntity.calculateStatCount(previousLevel);
         this.cameraData.statsAvailable += statIncrease;
 
         this.setFieldFactor(getTankById(this.cameraData.values.tank)?.fieldFactor ?? 1);
@@ -217,14 +217,6 @@ export default class ClientCamera extends CameraEntity {
     public client: Client;
     /** All entities in the view of the camera. Represented by id. */
     private view: Entity[] = [];
-
-    /** Calculates the amount of stats available at a specific level. */
-    public static calculateStatCount(level: number) {
-        if (level <= 0) return 0;
-        if (level <= 28) return level - 1;
-
-        return Math.floor(level / 3) + 18;
-    }
 
     public constructor(game: GameServer, client: Client) {
         super(game);
