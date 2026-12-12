@@ -305,7 +305,7 @@ export default class TankBody extends LivingEntity implements BarrelBase {
     /** See LivingEntity.onDeath */
     public onDeath(killer: LivingEntity) {
         const client = this.cameraEntity.getClient();
-        if (!client) return this.cameraEntity.delete();
+        if (!client && !this.game.offline) return this.cameraEntity.delete();
         if (!(this.cameraEntity.cameraData.player === this)) return;
         this.cameraEntity.spectatee = killer;
         this.cameraEntity.cameraData.killedBy = (killer.nameData && killer.nameData.values.name) || "";
