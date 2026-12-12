@@ -23,7 +23,7 @@ import { PhysicsFlags, StyleFlags } from "../../../Const/Enums";
 import { TankDefinition } from "../../../Const/TankDefinitions";
 import { BarrelBase } from "../TankBody";
 import { DevTank } from "../../../Const/DevTankDefinitions";
-import { PI2 } from "../../../util";
+import { PI2 } from "../../../MathUtils";
 
 /**
  * The trap class represents the trap (projectile) entity in diep.
