@@ -19,6 +19,9 @@ export const randomFrom = <T>(array: T[]): T => array[Math.floor(Math.random() *
 export const constrain = (value: number, min: number, max: number): number =>
     Math.max(min, Math.min(max, value));
 
+/** Normalize an angle into the [0, 2PI) interval. */
+export const normalizeAngle = (angle: number): number => ((angle % PI2) + PI2) % PI2;
+
 /** 2PI / TAU. */
 export const PI2 = Math.PI * 2;
 
