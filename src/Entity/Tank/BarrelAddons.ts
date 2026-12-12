@@ -18,7 +18,7 @@
 
 import { Color, PhysicsFlags } from "../../Const/Enums";
 import { barrelAddonId } from "../../Const/TankDefinitions";
-import GameServer from "../../Game";
+import type GameServer from "../../Game";
 import ObjectEntity from "../Object";
 import Barrel from "./Barrel";
 
