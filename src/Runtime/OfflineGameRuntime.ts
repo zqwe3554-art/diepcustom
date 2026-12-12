@@ -104,16 +104,18 @@ export default class OfflineGameRuntime implements GameContext {
             tick: this.tick,
             arena: { width: this.arena.width, height: this.arena.height, left: this.arena.arenaData.values.leftX, right: this.arena.arenaData.values.rightX, top: this.arena.arenaData.values.topY, bottom: this.arena.arenaData.values.bottomY },
             player: this.player ? { x: this.player.positionData.values.x, y: this.player.positionData.values.y, health: this.player.healthData.values.health, maxHealth: this.player.healthData.values.maxHealth, level: this.player.cameraEntity.cameraData.values.level } : null,
-            entities: objects.map(entity => ({
-                id: entity.id, x: entity.positionData.values.x, y: entity.positionData.values.y,
+            entities: objects.map(entity => {
+                const worldPosition = entity.getWorldPosition();
+                return {
+                id: entity.id, x: worldPosition.x, y: worldPosition.y,
                 size: entity.physicsData.values.size, width: entity.physicsData.values.width,
-                sides: entity.physicsData.values.sides, angle: entity.positionData.values.angle,
+                sides: entity.physicsData.values.sides, angle: worldPosition.angle,
                 color: "#" + (ColorsHexCode[entity.styleData.values.color] ?? 0x999999).toString(16).padStart(6, "0"),
                 alpha: entity.styleData.values.opacity, isTank: TankBody.isTank(entity), isPlayer: entity === this.player,
                 health: entity.healthData?.values.health ?? null, maxHealth: entity.healthData?.values.maxHealth ?? null,
                 name: entity.nameData?.values.name ?? "",
                 barrels: TankBody.isTank(entity) ? entity.barrels.map(barrel => ({ x: barrel.positionData.values.x, y: barrel.positionData.values.y, angle: barrel.positionData.values.angle, length: barrel.physicsData.values.size, width: barrel.physicsData.values.width })) : []
-            }))
+            }; })
         };
     }
 
