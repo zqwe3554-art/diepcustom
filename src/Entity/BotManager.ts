@@ -14,7 +14,8 @@ import { Entity } from "../Native/Entity";
 import TankBody from "./Tank/TankBody";
 import { Inputs } from "./Inputs";
 import BotController from "./BotController";
-import { Tank } from "../Const/Enums";
+import { Stat, Tank } from "../Const/Enums";
+import { getTankById } from "../Const/TankDefinitions";
 import { TeamEntity } from "./Misc/TeamEntity";
 import { getRandomPosition } from "../MathUtils";
 
@@ -25,6 +26,7 @@ export default class BotManager {
     public targetCount = 4;
     private nextBotId = 1;
     private readonly statsByName = new Map<string, { kills: number; deaths: number }>();
+    private readonly progressionByName = new Map<string, { score: number; tankId: number; statLevels: number[] }>();
 
     public constructor(game: GameContext) {
         this.game = game;
@@ -52,6 +54,21 @@ export default class BotManager {
         if (!stats) {
             stats = { kills: 0, deaths: 0 };
             this.statsByName.set(botName, stats);
+        }
+
+        // Restore the bot's career after respawn instead of resetting it to level 1.
+        const progression = this.progressionByName.get(botName);
+        if (progression) {
+            const savedTank = getTankById(progression.tankId);
+            if (savedTank && !savedTank.flags.devOnly) tank.setTank(progression.tankId as Tank);
+            camera.setScore(progression.score);
+            progression.statLevels.forEach((level, statId) => {
+                if (statId < camera.cameraData.statLevels.values.length) {
+                    camera.setStat(statId as Stat, Math.min(level, camera.cameraData.statLimits.values[statId]));
+                }
+            });
+            const spent = camera.cameraData.statLevels.values.reduce((sum, level) => sum + level, 0);
+            camera.cameraData.statsAvailable = Math.max(0, CameraEntity.calculateStatCount(camera.cameraData.values.level) - spent);
         }
 
         // Team arenas expose their team entities on the arena instance.
@@ -94,6 +111,11 @@ export default class BotManager {
         for (let i = this.bots.length - 1; i >= 0; --i) {
             const bot = this.bots[i];
             if (!Entity.exists(bot.owner) || !Entity.exists(bot.owner.cameraEntity)) {
+                this.progressionByName.set(bot.owner.nameData.values.name || "Bot", {
+                    score: bot.owner.cameraEntity.cameraData.values.score,
+                    tankId: bot.owner.currentTank,
+                    statLevels: Array.from(bot.owner.cameraEntity.cameraData.statLevels.values)
+                });
                 bot.stop();
                 if (Entity.exists(bot.owner.cameraEntity)) bot.owner.cameraEntity.delete();
                 this.bots.splice(i, 1);
