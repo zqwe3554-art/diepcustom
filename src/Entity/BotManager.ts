@@ -15,6 +15,7 @@ import TankBody from "./Tank/TankBody";
 import { Inputs } from "./Inputs";
 import BotController from "./BotController";
 import { Tank } from "../Const/Enums";
+import { TeamEntity } from "./Misc/TeamEntity";
 
 /** Owns player-like bot tanks for a game instance. */
 export default class BotManager {
@@ -44,6 +45,24 @@ export default class BotManager {
 
         tank.setTank(Tank.Basic);
         tank.nameData.values.name = `Bot ${index}`;
+
+        // Team arenas expose their team entities on the arena instance.
+        // Distribute bots evenly so they fight opposing teams rather than
+        // treating every bot as a separate FFA team.
+        const arena = this.game.arena as typeof this.game.arena & {
+            blueTeamEntity?: TeamEntity;
+            redTeamEntity?: TeamEntity;
+            greenTeamEntity?: TeamEntity;
+            purpleTeamEntity?: TeamEntity;
+        };
+        const teams = [
+            arena.blueTeamEntity,
+            arena.redTeamEntity,
+            arena.greenTeamEntity,
+            arena.purpleTeamEntity
+        ].filter((team): team is TeamEntity => TeamEntity.isTeam(team));
+
+        if (teams.length) TeamEntity.setTeam(teams[(index - 1) % teams.length], tank);
 
         const position = this.game.arena.findSpawnLocation();
         tank.positionData.values.x = position.x;
