@@ -30,7 +30,7 @@ jobs:
           mkdir -p _site/offline
           cp client/offline.html _site/index.html
           cp client/offline.js client/sw.js client/manifest.webmanifest client/offline-icon.svg _site/
-          cp client/offline/OfflineEntry.js _site/offline/OfflineEntry.js
+          cp client/offline/OfflineEntry.mjs _site/offline/OfflineEntry.mjs
       - name: Configure GitHub Pages
         if: github.event_name == 'push'
         uses: actions/configure-pages@v5
