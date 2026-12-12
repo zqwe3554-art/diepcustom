@@ -2,7 +2,7 @@ const CACHE_NAME = "diepcustom-offline-v1-v4";
 const ASSET_PATHS = [
     "./index.html",
     "./offline.js",
-    "./offline/OfflineEntry.js",
+    "./offline/OfflineEntry.mjs",
     "./manifest.webmanifest",
     "./offline-icon.svg"
 ];
