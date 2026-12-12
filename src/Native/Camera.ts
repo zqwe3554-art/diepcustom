@@ -30,7 +30,7 @@ import { sendAchievementEvent } from "../Const/Achievements";
 import { removeFast } from "../MathUtils";
 
 import { compileCreation, compileUpdate } from "./UpcreateCompiler";
-import { maxPlayerLevel } from "../config";
+import { maxPlayerLevel } from "../GameConstants";
 
 /**
  * Represents any entity with a camera field group.
