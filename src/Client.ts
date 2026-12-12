@@ -29,11 +29,11 @@ import ObjectEntity from "./Entity/Object";
 import TankDefinitions, { getTankById, TankCount } from "./Const/TankDefinitions";
 import DevTankDefinitions, { DevTank } from "./Const/DevTankDefinitions";
 import TankBody from "./Entity/Tank/TankBody";
-import Vector, { VectorAbstract } from "./Physics/Vector";
 import { Entity, EntityStateFlags } from "./Native/Entity";
 import { CameraFlags, ClientBound, ArenaFlags, InputFlags, NameFlags, ServerBound, Stat, StatCount, Tank, Color } from "./Const/Enums";
 import { AI, AIState } from "./Entity/AI";
 import { Inputs } from "./Entity/Inputs";
+import { applyMovementInput } from "./Entity/InputController";
 import AbstractBoss from "./Entity/Boss/AbstractBoss";
 import { executeCommand } from "./Const/Commands";
 import { sendAchievements } from "./Const/Achievements";
@@ -566,21 +566,8 @@ export default class Client {
     }
 
     public tick(tick: number) {
-        // Handle client inputs.
-        const movement: VectorAbstract = { x: 0, y: 0 };
-
-        if (this.inputs.flags & InputFlags.up) movement.y -= 1;
-        if (this.inputs.flags & InputFlags.down) movement.y += 1;
-        if (this.inputs.flags & InputFlags.right) movement.x += 1;
-        if (this.inputs.flags & InputFlags.left) movement.x -= 1;
-        if (movement.x || movement.y) {
-            const angle = Math.atan2(movement.y, movement.x);
-
-            const magnitude = util.constrain(Math.sqrt(movement.x ** 2 + movement.y ** 2), -1, 1);
-
-            this.inputs.movement.magnitude = magnitude;
-            this.inputs.movement.angle = angle;
-        }
+        // Convert directional flags into the shared movement vector.
+        applyMovementInput(this.inputs);
 
         for (let header = 0; header <= this.incomingCache.length; ++header) {
             if (header === ServerBound.Ping) continue;
