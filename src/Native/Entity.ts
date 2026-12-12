@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 import {  /* <template> auto-generated */ RelationsGroup, BarrelGroup, PhysicsGroup, HealthGroup, ArenaGroup, NameGroup, CameraGroup, PositionGroup, StyleGroup, ScoreGroup, TeamGroup } from "./FieldGroups";
 
 
@@ -97,7 +97,7 @@ export class Entity {
     public teamData: TeamGroup | null = null;
 
     /** The current game server. */
-    public game: GameServer;
+    public game: GameContext;
 
     /** Entity id */
     public id: number = -1;
@@ -106,7 +106,7 @@ export class Entity {
     /** Preserved entity hash (is never set to 0) */
     public preservedHash: number = 0;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         this.game = game;
 
         game.entities.add(this);
