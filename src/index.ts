@@ -144,8 +144,8 @@ app.get("/*", (res, req) => {
                 file = config.clientLocation + "/offline.js";
                 contentType = "application/javascript";
                 break;
-            case "/offline/OfflineEntry.js":
-                file = config.clientLocation + "/offline/OfflineEntry.js";
+            case "/offline/OfflineEntry.mjs":
+                file = config.clientLocation + "/offline/OfflineEntry.mjs";
                 contentType = "application/javascript";
                 break;
             case "/sw.js":
