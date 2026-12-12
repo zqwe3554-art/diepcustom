@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 import ShapeManager from "../Misc/ShapeManager";
 import BossManager from "../Misc/BossManager";
 import TankBody from "../Entity/Tank/TankBody";
@@ -83,7 +83,7 @@ export default class ArenaEntity extends Entity implements TeamGroupEntity {
     /** Padding between arena size and maximum movement border. */
     public ARENA_PADDING: number = 200;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.updateBounds(this.width = 22300, this.height = 22300);
