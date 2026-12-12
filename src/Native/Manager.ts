@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../Game";
+import type GameServer from "../Game";
 
 import ObjectEntity from "../Entity/Object";
 import LivingEntity from "../Entity/Live";
