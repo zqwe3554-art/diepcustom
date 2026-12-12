@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type GameServer from "../../Game";
 import ObjectEntity from "../Object";
 import LivingEntity from "../Live";
 
@@ -24,7 +24,7 @@ import { Entity } from "../../Native/Entity";
 import { Color, PositionFlags, NameFlags, EntityTags } from "../../Const/Enums";
 import { NameGroup } from "../../Native/FieldGroups";
 import { AI } from "../AI";
-import { normalizeAngle, PI2 } from "../../util";
+import { normalizeAngle, PI2 } from "../../MathUtils";
 
 /**
  * Ticks between turns
