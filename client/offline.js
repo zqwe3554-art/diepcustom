@@ -117,7 +117,7 @@ function draw(snapshot) {
     ctx.fillRect(0,0,w,h);
     const p = snapshot.player;
     if (p) { view.x = p.x; view.y = p.y; }
-    view.scale = Math.min(w / 3650, h / 2300);
+    view.scale = Math.min(innerWidth / 3650, innerHeight / 2300);
     ctx.setTransform(dpr * view.scale,0,0,dpr * view.scale,w/2 - view.x*dpr*view.scale,h/2 - view.y*dpr*view.scale);
     const left = snapshot.arena.left, right = snapshot.arena.right, top = snapshot.arena.top, bottom = snapshot.arena.bottom;
     ctx.strokeStyle = "#d8d8d8"; ctx.lineWidth = 2 / view.scale;
