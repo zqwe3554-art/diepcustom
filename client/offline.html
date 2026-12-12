@@ -8,7 +8,7 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;color:#fff;font-family:Arial,sans-serif;touch-action:none}
 #game{display:block;width:100%;height:100%;background:#f4f4f4}
 #hud{position:fixed;left:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:13px;pointer-events:none}
-#help{position:fixed;right:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:12px;pointer-events:none}
+#help{position:fixed;right:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:12px;pointer-events:none}\n#progression{position:fixed;left:12px;top:76px;max-width:min(300px,48vw);padding:8px;border-radius:8px;background:#111d;font-size:12px}\n#stats,#tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px}\n#progression button{border:1px solid #777;border-radius:5px;background:#292929;color:#fff;padding:5px 6px;font-size:11px;text-align:left}\n#progression button:disabled{opacity:.4}\n#xp{height:5px;background:#444;border-radius:5px;overflow:hidden;margin-top:5px}#xpfill{height:100%;width:0;background:#f3d34a}
 .stick{display:none;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));width:132px;height:132px;border:2px solid #ffffff66;border-radius:50%;background:#1113;touch-action:none}
 #left{left:max(18px,env(safe-area-inset-left))}#right{right:max(18px,env(safe-area-inset-right))}
 .knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border:2px solid #fff9;border-radius:50%;background:#ffffff33;pointer-events:none}
@@ -17,7 +17,7 @@
 </head>
 <body>
 <canvas id="game"></canvas>
-<div id="hud">Starting offline simulation…</div>
+<div id="hud">Starting offline simulation…</div>\n<div id="progression"><div id="leveltext">Level 1</div><div id="xp"><div id="xpfill"></div></div><div id="statstitle">Stats · 0 points</div><div id="stats"></div><div id="tankstitle">Tank upgrades</div><div id="tanks"></div></div>
 <div id="help">WASD / arrows: move · Mouse: aim · Click / Space: fire</div>
 <a href="./index.html" style="position:fixed;right:12px;bottom:12px;color:#fff;background:#111c;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Online client</a>
 <div class="stick" id="left"><div class="knob"></div></div>
