@@ -8,7 +8,7 @@ const xpFill = document.getElementById("xpfill");
 const statsTitle = document.getElementById("statstitle");
 const statsPanel = document.getElementById("stats");
 const tanksTitle = document.getElementById("tankstitle");
-const tanksPanel = document.getElementById("tanks");
+const tanksPanel = document.getElementById("tanks");\nconst leaderboardRows = document.getElementById("leaderboardrows");\nlet leaderboardSignature = "";
 const statNames = ["Move","Reload","Damage","Penetration","Bullet speed","Body damage","Max health","Regen"];
 let controlsSignature = "";
 const runtime = new OfflineGameRuntime();
@@ -146,6 +146,28 @@ function updateProgression(snapshot) {
         tanksPanel.append(button);
     }
 }
+function updateLeaderboard(snapshot) {
+    const rows = (snapshot.leaderboard || []).slice(0, 5);
+    const signature = rows.map(row => row.name + ":" + row.score + ":" + row.level + ":" + row.isPlayer).join("|");
+    if (signature === leaderboardSignature) return;
+    leaderboardSignature = signature;
+    leaderboardRows.replaceChildren();
+    rows.forEach((row, index) => {
+        const line = document.createElement("div");
+        line.className = "leader-row" + (row.isPlayer ? " player" : "");
+        const rank = document.createElement("span");
+        rank.className = "leader-rank";
+        rank.textContent = (index + 1) + ".";
+        const name = document.createElement("span");
+        name.className = "leader-name";
+        name.textContent = row.name + " · Lv " + row.level;
+        const score = document.createElement("span");
+        score.className = "leader-score";
+        score.textContent = Math.floor(row.score).toLocaleString();
+        line.append(rank, name, score);
+        leaderboardRows.append(line);
+    });
+}
 function draw(snapshot) {
     const dpr = canvas.width / Math.max(1, innerWidth);
     const w = canvas.width, h = canvas.height;
@@ -211,7 +233,7 @@ function draw(snapshot) {
     ctx.setTransform(1,0,0,1,0,0);
     const hp = p ? Math.max(0,Math.round(p.health/p.maxHealth*100)) : 0;
     hud.textContent = p ? "HP " + hp + "% · Score " + Math.floor(p.score) + " · Bots " + runtime.bots.activeCount : "Respawning…";
-    updateProgression(snapshot);
+    updateProgression(snapshot);\n    updateLeaderboard(snapshot);
 }
 function frame(now) {
     if (!lastStep) lastStep = now;
