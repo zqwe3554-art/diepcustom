@@ -82,6 +82,22 @@ export default class OfflineGameRuntime implements GameContext {
         this.playerInputs.mouse.set({ x, y });
     }
 
+    public setMovement(x: number, y: number): void {
+        const directions = InputFlags.up | InputFlags.down | InputFlags.left | InputFlags.right;
+        this.playerInputs.flags &= ~directions;
+        if (y < -0.25) this.playerInputs.flags |= InputFlags.up;
+        if (y > 0.25) this.playerInputs.flags |= InputFlags.down;
+        if (x < -0.25) this.playerInputs.flags |= InputFlags.left;
+        if (x > 0.25) this.playerInputs.flags |= InputFlags.right;
+    }
+
+    public setFire(pressed: boolean): void {
+        this.setInput(InputFlags.leftclick, pressed);
+    }
+
+    public setRepel(pressed: boolean): void {
+        this.setInput(InputFlags.rightclick, pressed);
+    }
     public getSnapshot() {
         const objects = this.entities.inner.filter((entity): entity is ObjectEntity => ObjectEntity.isObject(entity) && Entity.exists(entity));
         return {
