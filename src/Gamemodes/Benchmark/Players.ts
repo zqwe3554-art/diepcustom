@@ -18,7 +18,7 @@
 
 import { DevTank } from "../../Const/DevTankDefinitions";
 import { InputFlags, Stat, Tank } from "../../Const/Enums";
-import { Inputs } from "../../Entity/AI";
+import { Inputs } from "../../Entity/Inputs";
 
 import ShapeManager from "../../Misc/ShapeManager";
 import TankBody from "../../Entity/Tank/TankBody";
