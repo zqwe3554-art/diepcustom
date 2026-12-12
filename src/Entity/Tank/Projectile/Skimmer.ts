@@ -21,7 +21,7 @@ import Bullet from "./Bullet";
 
 import { InputFlags } from "../../../Const/Enums";
 import { BarrelDefinition, TankDefinition } from "../../../Const/TankDefinitions";
-import { Inputs } from "../../AI";
+import { Inputs } from "../../Inputs";
 import { BarrelBase } from "../TankBody";
 import { CameraEntity } from "../../../Native/Camera";
 
