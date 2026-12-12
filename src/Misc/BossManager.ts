@@ -25,7 +25,7 @@ import FallenOverlord from "../Entity/Boss/FallenOverlord";
 import FallenBooster from "../Entity/Boss/FallenBooster";
 import Defender from "../Entity/Boss/Defender";
 
-import { bossSpawningInterval } from "../config";
+import { bossSpawningInterval } from "../GameConstants";
 import { VectorAbstract } from "../Physics/Vector";
 
 /**
