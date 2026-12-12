@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import Barrel from "../Tank/Barrel";
 import AutoTurret, { AutoTurretDefinition } from "../Tank/AutoTurret";
 import AbstractBoss from "./AbstractBoss";
@@ -25,7 +25,7 @@ import { Color, Tank, PositionFlags } from "../../Const/Enums";
 import { AIState } from "../AI";
 
 import { BarrelDefinition } from "../../Const/TankDefinitions";
-import { PI2 } from "../../util";
+import { PI2 } from "../../MathUtils";
 
 /**
  * Definitions (stats and data) of the mounted turret on Defender
@@ -81,7 +81,7 @@ export default class Defender extends AbstractBoss {
     /** See AbstractBoss.movementSpeed */
     public movementSpeed = 0.2;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
         this.nameData.values.name = "Defender";
         this.styleData.values.color = Color.EnemyTriangle;
