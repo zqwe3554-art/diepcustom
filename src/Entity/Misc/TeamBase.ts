@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 
 import { HealthFlags, PhysicsFlags, StyleFlags } from "../../Const/Enums";
 import { TeamEntity, TeamGroupEntity } from "./TeamEntity";
