@@ -2,13 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">\n<meta name="theme-color" content="#111111">\n<link rel="manifest" href="/manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>DiepCustom Offline</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;color:#fff;font-family:Arial,sans-serif;touch-action:none}
 #game{display:block;width:100%;height:100%;background:#f4f4f4}
-#hud{position:fixed;left:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:13px;pointer-events:none}\n#leaderboard{position:fixed;right:12px;top:10px;width:min(210px,42vw);padding:8px 10px;border-radius:8px;background:#111d;font-size:12px;pointer-events:none}\n#leaderboard h3{margin:0 0 6px;font-size:13px}\n.leader-row{display:flex;gap:6px;justify-content:space-between;padding:2px 0;color:#eee}\n.leader-row.player{color:#f3d34a;font-weight:bold}\n.leader-rank{width:18px;color:#aaa}\n.leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}\n.leader-score{font-variant-numeric:tabular-nums;color:#fff}
-#help{position:fixed;right:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:12px;pointer-events:none}\n#progression{position:fixed;left:12px;top:76px;max-width:min(300px,48vw);padding:8px;border-radius:8px;background:#111d;font-size:12px}\n#stats,#tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px}\n#progression button{border:1px solid #777;border-radius:5px;background:#292929;color:#fff;padding:5px 6px;font-size:11px;text-align:left}\n#progression button:disabled{opacity:.4}\n#xp{height:5px;background:#444;border-radius:5px;overflow:hidden;margin-top:5px}#xpfill{height:100%;width:0;background:#f3d34a}
+#hud{position:fixed;left:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:13px;pointer-events:none}
+#leaderboard{position:fixed;right:12px;top:10px;width:min(210px,42vw);padding:8px 10px;border-radius:8px;background:#111d;font-size:12px;pointer-events:none}
+#leaderboard h3{margin:0 0 6px;font-size:13px}
+#deathscreen{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;background:#0009;padding:20px;touch-action:auto}
+#deathcard{width:min(360px,92vw);padding:24px;border:1px solid #777;border-radius:14px;background:#171717f5;text-align:center;box-shadow:0 12px 48px #0009}
+#deathcard h2{margin:0 0 10px;color:#f06b62;font-size:28px}
+#deathdetails{margin:12px 0 20px;color:#ddd;line-height:1.7;font-size:14px}
+.death-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.death-actions button{border:1px solid #888;border-radius:7px;background:#333;color:#fff;padding:10px 14px;font-size:14px}
+.death-actions button.primary{background:#8b2924;border-color:#c66}
+.leader-row{display:flex;gap:6px;justify-content:space-between;padding:2px 0;color:#eee}
+.leader-row.player{color:#f3d34a;font-weight:bold}
+.leader-rank{width:18px;color:#aaa}
+.leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.leader-score{font-variant-numeric:tabular-nums;color:#fff}
+#help{position:fixed;right:12px;top:10px;padding:8px 11px;border-radius:8px;background:#111c;font-size:12px;pointer-events:none}
+#progression{position:fixed;left:12px;top:76px;max-width:min(300px,48vw);padding:8px;border-radius:8px;background:#111d;font-size:12px}
+#stats,#tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px}
+#progression button{border:1px solid #777;border-radius:5px;background:#292929;color:#fff;padding:5px 6px;font-size:11px;text-align:left}
+#progression button:disabled{opacity:.4}
+#xp{height:5px;background:#444;border-radius:5px;overflow:hidden;margin-top:5px}#xpfill{height:100%;width:0;background:#f3d34a}
 .stick{display:none;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));width:132px;height:132px;border:2px solid #ffffff66;border-radius:50%;background:#1113;touch-action:none}
 #left{left:max(18px,env(safe-area-inset-left))}#right{right:max(18px,env(safe-area-inset-right))}
 .knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border:2px solid #fff9;border-radius:50%;background:#ffffff33;pointer-events:none}
@@ -17,11 +38,15 @@
 </head>
 <body>
 <canvas id="game"></canvas>
-<div id="hud">Starting offline simulation…</div>\n<div id="leaderboard"><h3>Leaderboard</h3><div id="leaderboardrows"></div></div>\n<div id="progression"><div id="leveltext">Level 1</div><div id="xp"><div id="xpfill"></div></div><div id="statstitle">Stats · 0 points</div><div id="stats"></div><div id="tankstitle">Tank upgrades</div><div id="tanks"></div></div>
+<div id="hud">Starting offline simulation…</div>
+<div id="leaderboard"><h3>Leaderboard</h3><div id="leaderboardrows"></div></div>
+<div id="deathscreen" role="dialog" aria-modal="true" aria-labelledby="deathtitle"><div id="deathcard"><h2 id="deathtitle">Destroyed</h2><div id="deathdetails"></div><div class="death-actions"><button class="primary" id="respawnnow">Respawn now</button><button id="restartrun">Restart run</button></div></div></div>
+<div id="progression"><div id="leveltext">Level 1</div><div id="xp"><div id="xpfill"></div></div><div id="statstitle">Stats · 0 points</div><div id="stats"></div><div id="tankstitle">Tank upgrades</div><div id="tanks"></div></div>
 <div id="help">WASD / arrows: move · Mouse: aim · Click / Space: fire</div>
 <a href="/" style="position:fixed;right:12px;bottom:12px;color:#fff;background:#111c;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Online client</a>
 <div class="stick" id="left"><div class="knob"></div></div>
 <div class="stick" id="right"><div class="knob"></div></div>
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("Offline cache unavailable:", error)));</script>\n<script type="module" src="./offline.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("Offline cache unavailable:", error)));</script>
+<script type="module" src="./offline.js"></script>
 </body>
 </html>
