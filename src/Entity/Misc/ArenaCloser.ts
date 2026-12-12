@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import TankBody from "../Tank/TankBody";
 
 import { Color, PhysicsFlags, PositionFlags, Stat, Tank } from "../../Const/Enums";
@@ -33,7 +33,7 @@ export default class ArenaCloser extends TankBody {
     /** The AI that controls how the AC moves. */
     public ai: AI;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         const inputs = new Inputs();
         const camera = new CameraEntity(game);
 
