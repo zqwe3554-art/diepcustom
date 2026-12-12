@@ -32,6 +32,7 @@ import { applyMovementInput } from "./InputController";
  */
 export default class BotController {
     public readonly owner: TankBody;
+    public readonly stats: { kills: number; deaths: number };
     public viewRange = 1800;
     public preferredRange = 550;
     public retreatRange = 260;
@@ -41,8 +42,9 @@ export default class BotController {
     private nextTargetScan = 0;
     private nextUpgradeCheck = 0;
 
-    public constructor(owner: TankBody) {
+    public constructor(owner: TankBody, stats = { kills: 0, deaths: 0 }) {
         this.owner = owner;
+        this.stats = stats;
     }
 
     private findTarget(): ObjectEntity | null {
