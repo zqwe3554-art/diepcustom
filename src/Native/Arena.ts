@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../Game";
+import type GameServer from "../Game";
 import ShapeManager from "../Misc/ShapeManager";
 import BossManager from "../Misc/BossManager";
 import TankBody from "../Entity/Tank/TankBody";
@@ -27,10 +27,10 @@ import { VectorAbstract } from "../Physics/Vector";
 import { ArenaGroup, TeamGroup } from "./FieldGroups";
 import { Entity } from "./Entity";
 import { Color, ArenaFlags, CameraFlags, Tank, ValidScoreboardIndex } from "../Const/Enums";
-import { PI2, randomFrom, saveToLog } from "../util";
+import { PI2, randomFrom } from "../MathUtils";
 import { TeamEntity, TeamGroupEntity } from "../Entity/Misc/TeamEntity";
 
-import Client from "../Client";
+import type Client from "../Client";
 
 import { countdownDuration, factorySpawnChance, scoreboardUpdateInterval } from "../config";
 
@@ -366,7 +366,7 @@ export default class ArenaEntity extends Entity implements TeamGroupEntity {
             ac.positionData.values.angle = angle + Math.PI;
         }
 
-        saveToLog("Arena Closing", "Arena running at `" + this.game.gamemode + "` is now closing.", 0xFFE869);
+        console.log("[Arena Closing] Arena running at `" + this.game.gamemode + "` is now closing.");
     }
 
     /** This code will be executed once per game, when the countdown ends and players are spawned into the game. */
