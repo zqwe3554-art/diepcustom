@@ -21,7 +21,8 @@ import Drone from "./Drone";
 
 import { InputFlags, PhysicsFlags } from "../../../Const/Enums";
 import { BarrelDefinition, TankDefinition } from "../../../Const/TankDefinitions";
-import { AIState, Inputs } from "../../AI";
+import { AIState } from "../../AI";
+import { Inputs } from "../../Inputs";
 import { BarrelBase } from "../TankBody";
 import { CameraEntity } from "../../../Native/Camera";
 
