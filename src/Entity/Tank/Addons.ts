@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type GameServer from "../../Game";
 import ObjectEntity from "../Object";
 import AutoTurret from "./AutoTurret";
 
@@ -25,7 +25,7 @@ import { BarrelBase } from "./TankBody";
 import { addonId, BarrelDefinition } from "../../Const/TankDefinitions";
 import { AI, AIState, Inputs } from "../AI";
 import LivingEntity from "../Live";
-import { normalizeAngle, PI2 } from "../../util";
+import { normalizeAngle, PI2 } from "../../MathUtils";
 import { CameraEntity } from "../../Native/Camera";
 
 /**
