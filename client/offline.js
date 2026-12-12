@@ -8,7 +8,13 @@ const xpFill = document.getElementById("xpfill");
 const statsTitle = document.getElementById("statstitle");
 const statsPanel = document.getElementById("stats");
 const tanksTitle = document.getElementById("tankstitle");
-const tanksPanel = document.getElementById("tanks");\nconst leaderboardRows = document.getElementById("leaderboardrows");\nlet leaderboardSignature = "";
+const tanksPanel = document.getElementById("tanks");
+const leaderboardRows = document.getElementById("leaderboardrows");
+let leaderboardSignature = "";
+const deathScreen = document.getElementById("deathscreen");
+const deathDetails = document.getElementById("deathdetails");
+document.getElementById("respawnnow").addEventListener("click", () => runtime.respawnNow());
+document.getElementById("restartrun").addEventListener("click", () => location.reload());
 const statNames = ["Move","Reload","Damage","Penetration","Bullet speed","Body damage","Max health","Regen"];
 let controlsSignature = "";
 const runtime = new OfflineGameRuntime();
@@ -233,7 +239,14 @@ function draw(snapshot) {
     ctx.setTransform(1,0,0,1,0,0);
     const hp = p ? Math.max(0,Math.round(p.health/p.maxHealth*100)) : 0;
     hud.textContent = p ? "HP " + hp + "% · Score " + Math.floor(p.score) + " · Bots " + runtime.bots.activeCount : "Respawning…";
-    updateProgression(snapshot);\n    updateLeaderboard(snapshot);
+    updateProgression(snapshot);
+    updateLeaderboard(snapshot);
+    if (snapshot.death) {
+        deathScreen.style.display = "flex";
+        deathDetails.textContent = "Destroyed by " + (snapshot.death.killedBy || "Unknown") + " · Score " + Math.floor(snapshot.death.score) + " · Level " + snapshot.death.level + " · Respawning in " + Math.max(0, Math.ceil((snapshot.death.respawnAtTick - snapshot.tick) * tickMs / 1000)) + "s";
+    } else {
+        deathScreen.style.display = "none";
+    }
 }
 function frame(now) {
     if (!lastStep) lastStep = now;
