@@ -46,6 +46,19 @@
 <a href="https://github.com/zqwe3554-art/diepcustom" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;color:#fff;background:#111c;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Project</a>
 <div class="stick" id="left"><div class="knob"></div></div>
 <div class="stick" id="right"><div class="knob"></div></div>
+<script>
+(function () {
+  function showBootError(message) {
+    const panel = document.getElementById("boot-error") || document.body.appendChild(Object.assign(document.createElement("pre"), { id: "boot-error" }));
+    panel.style.cssText = "position:fixed;z-index:99999;left:10px;right:10px;top:10px;max-height:45vh;overflow:auto;white-space:pre-wrap;background:#3b0808;color:#fff;border:2px solid #ff7777;border-radius:8px;padding:12px;font:13px/1.4 monospace";
+    panel.textContent = "GAME START ERROR\\n" + String(message && (message.stack || message.message) || message);
+    const hud = document.getElementById("hud");
+    if (hud) hud.textContent = "Game startup error — see red message";
+  }
+  addEventListener("error", function (event) { showBootError(event.error || event.message || "Unknown script error"); });
+  addEventListener("unhandledrejection", function (event) { showBootError(event.reason || "Unhandled promise rejection"); });
+})();
+</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline cache unavailable:", error)));</script>
 <script type="module" src="./offline.js"></script>
 </body>
