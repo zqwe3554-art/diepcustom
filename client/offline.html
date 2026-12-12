@@ -19,7 +19,7 @@
 <canvas id="game"></canvas>
 <div id="hud">Starting offline simulation…</div>\n<div id="progression"><div id="leveltext">Level 1</div><div id="xp"><div id="xpfill"></div></div><div id="statstitle">Stats · 0 points</div><div id="stats"></div><div id="tankstitle">Tank upgrades</div><div id="tanks"></div></div>
 <div id="help">WASD / arrows: move · Mouse: aim · Click / Space: fire</div>
-<a href="./index.html" style="position:fixed;right:12px;bottom:12px;color:#fff;background:#111c;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Online client</a>
+<a href="/" style="position:fixed;right:12px;bottom:12px;color:#fff;background:#111c;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Online client</a>
 <div class="stick" id="left"><div class="knob"></div></div>
 <div class="stick" id="right"><div class="knob"></div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("Offline cache unavailable:", error)));</script>\n<script type="module" src="./offline.js"></script>
