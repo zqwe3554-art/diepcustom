@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 
 import ObjectEntity from "../Entity/Object";
 import LivingEntity from "../Entity/Live";
@@ -35,7 +35,7 @@ import { EntityTags } from "../Const/Enums";
  */
 export default class EntityManager {
     /** The current game. */
-    public game: GameServer;
+    public game: GameContext;
     /** Quad tree or Spatial Hashing system. Used to organize ObjectEntitys. */
     public collisionManager: CollisionManager;
 
@@ -58,7 +58,7 @@ export default class EntityManager {
     /** The last used ID */
     public lastId = -1;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         this.game = game;
         this.collisionManager = new HashGrid(game);
     }
