@@ -238,12 +238,12 @@ function draw(snapshot) {
     }
     ctx.setTransform(1,0,0,1,0,0);
     const hp = p ? Math.max(0,Math.round(p.health/p.maxHealth*100)) : 0;
-    hud.textContent = p ? "HP " + hp + "% · Score " + Math.floor(p.score) + " · Bots " + runtime.bots.activeCount : "Respawning…";
+    hud.textContent = p ? "HP " + hp + "% · Score " + Math.floor(p.score) + " · Kills " + snapshot.sessionStats.kills + " · Deaths " + snapshot.sessionStats.deaths + " · Bots " + runtime.bots.activeCount : "Respawning…";
     updateProgression(snapshot);
     updateLeaderboard(snapshot);
     if (snapshot.death) {
         deathScreen.style.display = "flex";
-        deathDetails.textContent = "Destroyed by " + (snapshot.death.killedBy || "Unknown") + " · Score " + Math.floor(snapshot.death.score) + " · Level " + snapshot.death.level + " · Respawning in " + Math.max(0, Math.ceil((snapshot.death.respawnAtTick - snapshot.tick) * tickMs / 1000)) + "s";
+        deathDetails.textContent = "Destroyed by " + (snapshot.death.killedBy || "Unknown") + " · Score " + Math.floor(snapshot.death.score) + " · Level " + snapshot.death.level + " · Kills " + snapshot.sessionStats.kills + " · Respawning in " + Math.max(0, Math.ceil((snapshot.death.respawnAtTick - snapshot.tick) * tickMs / 1000)) + "s";
     } else {
         deathScreen.style.display = "none";
     }
