@@ -17,7 +17,7 @@
 */
 
 import * as util from "../MathUtils";
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 import Vector from "../Physics/Vector";
 
 import { PhysicsGroup, PositionGroup, RelationsGroup, StyleGroup } from "../Native/FieldGroups";
@@ -119,7 +119,7 @@ export default class ObjectEntity extends Entity {
     /** Tick that the cache was taken. */
     private cachedTick = 0;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.styleData.zIndex = game.entities.zIndex++;
