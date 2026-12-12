@@ -33,6 +33,7 @@ export default class OfflineGameRuntime implements GameContext {
     public player: TankBody | null = null;
     public readonly playerInputs = new Inputs();
     private respawnAtTick = 0;
+    private deathInfo: { killedBy: string; score: number; level: number; respawnAtTick: number } | null = null;
 
     public constructor() {
         this.entities = new EntityManager(this);
@@ -64,6 +65,7 @@ export default class OfflineGameRuntime implements GameContext {
     public spawnPlayer(): TankBody {
         const tank = new TankBody(this, this.playerCamera, this.playerInputs);
         this.player = tank;
+        this.deathInfo = null;
         this.playerCamera.cameraData.values.player = tank;
         this.playerCamera.relationsData.values.owner = tank;
         this.playerCamera.relationsData.values.parent = tank;
@@ -123,6 +125,7 @@ export default class OfflineGameRuntime implements GameContext {
         const objects = this.entities.inner.filter((entity): entity is ObjectEntity => ObjectEntity.isObject(entity) && Entity.exists(entity));
         return {
             tick: this.tick,
+            death: this.deathInfo,
             arena: { width: this.arena.width, height: this.arena.height, left: this.arena.arenaData.values.leftX, right: this.arena.arenaData.values.rightX, top: this.arena.arenaData.values.topY, bottom: this.arena.arenaData.values.bottomY },
             player: this.player ? { x: this.player.positionData.values.x, y: this.player.positionData.values.y, health: this.player.healthData.values.health, maxHealth: this.player.healthData.values.maxHealth, level: this.playerCamera.cameraData.values.level, score: this.playerCamera.cameraData.values.score, statsAvailable: this.playerCamera.cameraData.values.statsAvailable, levelProgress: this.playerCamera.cameraData.values.levelbarProgress, levelProgressMax: this.playerCamera.cameraData.values.levelbarMax, statLevels: Array.from({ length: StatCount }, (_, i) => this.playerCamera.cameraData.statLevels[i as Stat]), statLimits: Array.from({ length: StatCount }, (_, i) => this.playerCamera.cameraData.statLimits[i as Stat]), tankId: this.player.currentTank, tankName: this.player.definition.name, upgrades: this.player.definition.upgrades.map(id => { const definition = getTankById(id); return definition && !definition.flags.devOnly && definition.levelRequirement <= this.playerCamera.cameraData.values.level ? { id, name: definition.name, level: definition.levelRequirement } : null; }).filter(Boolean) } : null,
             leaderboard: [
@@ -159,13 +162,29 @@ export default class OfflineGameRuntime implements GameContext {
         if (!this.running) return;
 
         this.tick += 1;
-        if (this.player && !Entity.exists(this.player)) { this.player = null; this.respawnAtTick = this.tick + 75; }
+        if (this.player && !Entity.exists(this.player)) {
+            this.respawnAtTick = this.tick + 75;
+            this.deathInfo = {
+                killedBy: this.playerCamera.cameraData.values.killedBy || "",
+                score: this.playerCamera.cameraData.values.score,
+                level: this.playerCamera.cameraData.values.level,
+                respawnAtTick: this.respawnAtTick
+            };
+            this.player = null;
+        }
         if (!this.player && this.tick >= this.respawnAtTick) this.spawnPlayer();
         applyMovementInput(this.playerInputs);
         this.entities.preTick(this.tick);
         this.bots.tick(this.tick);
         this.entities.tick(this.tick);
         this.entities.postTick(this.tick);
+    }
+
+    /** Respawns immediately from the death screen without resetting progression. */
+    public respawnNow(): void {
+        if (this.player) return;
+        this.respawnAtTick = this.tick;
+        this.spawnPlayer();
     }
 
     /** Stops advancing the offline simulation. */
