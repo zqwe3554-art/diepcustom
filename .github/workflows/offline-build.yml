@@ -5,6 +5,7 @@ on:
     branches: [offline-singleplayer]
   pull_request:
     branches: [offline-singleplayer]
+  workflow_dispatch:
 
 permissions:
   contents: read
