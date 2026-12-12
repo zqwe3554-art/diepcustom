@@ -46,8 +46,17 @@ export default class OfflineGameRuntime implements GameContext {
         this.playerCamera.cameraData.values.score = 1;
         this.playerCamera.cameraData.values.FOV = 0.35;
         this.playerCamera.relationsData.values.team = this.playerCamera;
-        this.bots = new BotManager(this);
-        this.spawnPlayer();
+
+        // Arena spawn selection queries the spatial hash grid. The normal
+        // server performs this work during a simulation tick, so open a
+        // bootstrap tick while the initial bots and player are created.
+        this.entities.preTick(this.tick);
+        try {
+            this.bots = new BotManager(this);
+            this.spawnPlayer();
+        } finally {
+            this.entities.postTick(this.tick);
+        }
     }
 
     /** Records player eliminations without coupling the simulation to its UI. */
