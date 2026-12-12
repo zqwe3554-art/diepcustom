@@ -24,6 +24,7 @@ export default class BotManager {
     public readonly bots: BotController[] = [];
     public targetCount = 4;
     private nextBotId = 1;
+    private readonly statsByName = new Map<string, { kills: number; deaths: number }>();
 
     public constructor(game: GameContext) {
         this.game = game;
@@ -45,7 +46,13 @@ export default class BotManager {
         camera.relationsData.values.parent = tank;
 
         tank.setTank(Tank.Basic);
-        tank.nameData.values.name = `Bot ${index}`;
+        const botName = `Bot ${index}`;
+        tank.nameData.values.name = botName;
+        let stats = this.statsByName.get(botName);
+        if (!stats) {
+            stats = { kills: 0, deaths: 0 };
+            this.statsByName.set(botName, stats);
+        }
 
         // Team arenas expose their team entities on the arena instance.
         // Distribute bots evenly so they fight opposing teams rather than
@@ -72,7 +79,15 @@ export default class BotManager {
         tank.positionData.values.x = position.x;
         tank.positionData.values.y = position.y;
 
-        this.bots.push(new BotController(tank));
+        this.bots.push(new BotController(tank, stats));
+    }
+
+    /** Adds kill/death credit to the persistent stats for each bot slot. */
+    public recordKill(killer: object, victim: object): void {
+        const killerBot = this.bots.find(bot => bot.owner === killer);
+        if (killerBot) killerBot.stats.kills += 1;
+        const victimBot = this.bots.find(bot => bot.owner === victim);
+        if (victimBot) victimBot.stats.deaths += 1;
     }
 
     public tick(tick: number): void {
@@ -88,7 +103,7 @@ export default class BotManager {
         }
 
         // Keep the arena populated after a bot is destroyed.
-        while (this.bots.length < this.targetCount) this.spawnBot(this.nextBotId++);
+        while (this.bots.length < this.targetCount) this.spawnBot(((this.nextBotId++ - 1) % this.targetCount) + 1);
     }
 
     public get activeCount(): number {
