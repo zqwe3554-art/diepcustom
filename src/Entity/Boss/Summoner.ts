@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import Barrel from "../Tank/Barrel";
 import AbstractBoss from "./AbstractBoss";
 
@@ -24,7 +24,7 @@ import { Color, Tank } from "../../Const/Enums";
 import { AIState } from "../AI";
 
 import { BarrelDefinition } from "../../Const/TankDefinitions";
-import { PI2 } from "../../util";
+import { PI2 } from "../../MathUtils";
 
 const SummonerSpawnerDefinition: BarrelDefinition = {
     angle: Math.PI,
@@ -58,7 +58,7 @@ const SUMMONER_SIZE = 150;
  * Class which represents the boss "Summoner"
  */
 export default class Summoner extends AbstractBoss {
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.nameData.values.name = "Summoner";
