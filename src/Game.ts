@@ -34,6 +34,7 @@ import SandboxArena from "./Gamemodes/Sandbox";
 import { ClientBound } from "./Const/Enums";
 import { enableAchievements } from "./config";
 import BotManager from "./Entity/BotManager";
+import type { GameContext } from "./Runtime/GameContext";
 
 /**
  * WriterStream that broadcasts to all of the game's WebSockets.
@@ -73,7 +74,7 @@ const GamemodeToArenaClass: Record<DiepGamemodeID, (typeof ArenaEntity) | null> 
 /**
  * Used for determining which endpoints go to the default.
  */
-export default class GameServer {
+export default class GameServer implements GameContext {
     /** All game servers. */
     public static games: GameServer[] = [];
     /** Stores total player count. */
