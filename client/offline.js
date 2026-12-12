@@ -3,6 +3,14 @@ import OfflineGameRuntime from "./offline/OfflineEntry.js";
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const hud = document.getElementById("hud");
+const levelText = document.getElementById("leveltext");
+const xpFill = document.getElementById("xpfill");
+const statsTitle = document.getElementById("statstitle");
+const statsPanel = document.getElementById("stats");
+const tanksTitle = document.getElementById("tankstitle");
+const tanksPanel = document.getElementById("tanks");
+const statNames = ["Move","Reload","Damage","Penetration","Bullet speed","Body damage","Max health","Regen"];
+let controlsSignature = "";
 const runtime = new OfflineGameRuntime();
 const held = new Set();
 let view = { x: 0, y: 0, scale: 1 };
@@ -39,6 +47,7 @@ addEventListener("keydown", e => {
     held.add(e.key);
     updateMovement();
     if (e.key === " ") runtime.setFire(true);
+    if (/^[1-8]$/.test(e.key)) runtime.upgradeStat(Number(e.key) - 1);
 });
 addEventListener("keyup", e => {
     held.delete(e.key);
@@ -109,6 +118,34 @@ function polygon(sides, radius) {
     }
     ctx.closePath();
 }
+function updateProgression(snapshot) {
+    const p = snapshot.player;
+    if (!p) return;
+    levelText.textContent = "Level " + p.level + " · " + p.tankName;
+    const ratio = p.levelProgressMax > 0 ? Math.max(0, Math.min(1, p.levelProgress / p.levelProgressMax)) : 1;
+    xpFill.style.width = (ratio * 100) + "%";
+    statsTitle.textContent = "Stats · " + p.statsAvailable + " points";
+    const signature = p.statLevels.join(",") + "|" + p.statLimits.join(",") + "|" + p.statsAvailable + "|" + p.upgrades.map(x => x ? x.id : "").join(",");
+    if (signature === controlsSignature) return;
+    controlsSignature = signature;
+    statsPanel.replaceChildren();
+    p.statLevels.forEach((level, index) => {
+        const button = document.createElement("button");
+        button.textContent = (index + 1) + " " + statNames[index] + " " + level + "/" + p.statLimits[index];
+        button.disabled = p.statsAvailable <= 0 || level >= p.statLimits[index];
+        button.addEventListener("click", () => { runtime.upgradeStat(index); controlsSignature = ""; });
+        statsPanel.append(button);
+    });
+    const upgrades = (p.upgrades || []).filter(Boolean);
+    tanksTitle.textContent = upgrades.length ? "Tank upgrades" : "No tank upgrades available";
+    tanksPanel.replaceChildren();
+    for (const upgrade of upgrades) {
+        const button = document.createElement("button");
+        button.textContent = upgrade.name + " · Lv " + upgrade.level;
+        button.addEventListener("click", () => { runtime.upgradeTank(upgrade.id); controlsSignature = ""; });
+        tanksPanel.append(button);
+    }
+}
 function draw(snapshot) {
     const dpr = canvas.width / Math.max(1, innerWidth);
     const w = canvas.width, h = canvas.height;
@@ -160,7 +197,8 @@ function draw(snapshot) {
     }
     ctx.setTransform(1,0,0,1,0,0);
     const hp = p ? Math.max(0,Math.round(p.health/p.maxHealth*100)) : 0;
-    hud.textContent = p ? "Level " + p.level + " · HP " + hp + "% · Bots " + runtime.bots.activeCount : "Respawning…";
+    hud.textContent = p ? "HP " + hp + "% · Score " + Math.floor(p.score) + " · Bots " + runtime.bots.activeCount : "Respawning…";
+    updateProgression(snapshot);
 }
 function frame(now) {
     if (!lastStep) lastStep = now;
