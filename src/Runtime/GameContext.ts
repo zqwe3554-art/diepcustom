@@ -17,6 +17,7 @@ export interface GameBroadcaster {
 
 export interface GameContext {
     tick: number;
+    offline?: boolean;
     arena: ArenaEntity;
     entities: EntityManager;
     playersOnMap: boolean;
