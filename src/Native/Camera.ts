@@ -27,7 +27,7 @@ import { CameraGroup, RelationsGroup } from "./FieldGroups";
 import { CameraFlags, ClientBound, levelToScore, levelToScoreTable, PhysicsFlags, Stat } from "../Const/Enums";
 import { getTankById } from "../Const/TankDefinitions";
 import { sendAchievementEvent } from "../Const/Achievements";
-import { removeFast } from "../util";
+import { removeFast } from "../MathUtils";
 
 import { compileCreation, compileUpdate } from "./UpcreateCompiler";
 import { maxPlayerLevel } from "../config";
