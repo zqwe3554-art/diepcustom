@@ -33,6 +33,7 @@ import MazeArena from "./Gamemodes/Maze";
 import SandboxArena from "./Gamemodes/Sandbox";
 import { ClientBound } from "./Const/Enums";
 import { enableAchievements } from "./config";
+import BotManager from "./Entity/BotManager";
 
 /**
  * WriterStream that broadcasts to all of the game's WebSockets.
@@ -91,6 +92,8 @@ export default class GameServer {
     public clientsAwaitingSpawn: Map<Client, string> = new Map();
     /** Entity manager of the game. */
     public entities: EntityManager;
+    /** Player-like AI opponents. */
+    public botManager: BotManager;
     /** The current game tick. */
     public tick: number;
     /** The game's arena entity. */
@@ -150,9 +153,10 @@ export default class GameServer {
 
         this._arenaClass = ArenaClass;
         this.arena = new ArenaClass(this);
+        this.botManager = new BotManager(this);
 
         this._tickInterval = setInterval(() => {
-            if (this.clients.size) this.tickLoop(); // Don't tick empty games
+            if (this.clients.size || this.botManager.activeCount) this.tickLoop();
         }, config.mspt);
 
         GameServer.games.push(this);
@@ -215,13 +219,14 @@ export default class GameServer {
 
         const ArenaClass = this._arenaClass;
         this.arena = new ArenaClass(this);
+        this.botManager = new BotManager(this);
 
         for (const client of this.clients) {
             client.acceptClient();
         }
 
         this._tickInterval = setInterval(() => {
-            if (this.clients.size) this.tickLoop();
+            if (this.clients.size || this.botManager.activeCount) this.tickLoop();
         }, config.mspt);
     }
 
@@ -232,6 +237,7 @@ export default class GameServer {
 
         // process inputs before ticking entities for lower input latency
         for (const client of this.clients) client.tick(this.tick);
+        this.botManager.tick(this.tick);
 
         this.entities.tick(this.tick);
 
