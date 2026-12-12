@@ -74,7 +74,7 @@ export default class BotManager {
         // Team arenas expose their team entities on the arena instance.
         // Distribute bots evenly so they fight opposing teams rather than
         // treating every bot as a separate FFA team.
-        const arena = this.game.arena as typeof this.game.arena & {
+        const arena = this.game.arena as {
             blueTeamEntity?: TeamEntity;
             redTeamEntity?: TeamEntity;
             greenTeamEntity?: TeamEntity;
