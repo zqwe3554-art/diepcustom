@@ -18,7 +18,7 @@
 
 import * as util from "../../MathUtils";
 
-import type GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import type { CameraEntity } from "../../Native/Camera";
 
 import AbstractShape from "../Shape/AbstractShape";
@@ -77,7 +77,7 @@ export default class TankBody extends LivingEntity implements BarrelBase {
     /** Sets tanks to be invulnerable - example, godmode, or AC */
     public isInvulnerable: boolean = false;
 
-    public constructor(game: GameServer, camera: CameraEntity, inputs: Inputs) {
+    public constructor(game: GameContext, camera: CameraEntity, inputs: Inputs) {
         super(game);
         this.cameraEntity = camera;
         this.inputs = inputs;
