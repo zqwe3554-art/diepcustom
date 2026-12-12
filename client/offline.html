@@ -60,6 +60,53 @@
 })();
 </script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline cache unavailable:", error)));</script>
+<script>
+/* Minimal browser Buffer compatibility for dependencies that expect Node's Buffer. */
+(function (g) {
+  if (g.Buffer) return;
+  class BrowserBuffer extends Uint8Array {
+    static from(value, encoding) {
+      if (typeof value === "string") {
+        if (encoding === "hex") {
+          const out = new BrowserBuffer(Math.floor(value.length / 2));
+          for (let i = 0; i < out.length; i++) out[i] = parseInt(value.slice(i * 2, i * 2 + 2), 16) || 0;
+          return out;
+        }
+        if (encoding === "base64" || encoding === "base64url") {
+          const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+          const raw = atob(normalized);
+          return BrowserBuffer.from(Uint8Array.from(raw, c => c.charCodeAt(0)));
+        }
+        return new BrowserBuffer(new TextEncoder().encode(value));
+      }
+      if (value instanceof ArrayBuffer) return new BrowserBuffer(new Uint8Array(value));
+      if (ArrayBuffer.isView(value) || Array.isArray(value)) return new BrowserBuffer(value);
+      if (value && typeof value === "object" && Array.isArray(value.data)) return new BrowserBuffer(value.data);
+      throw new TypeError("Unsupported Buffer.from input");
+    }
+    static alloc(size, fill = 0) { const out = new BrowserBuffer(size); out.fill(fill); return out; }
+    static allocUnsafe(size) { return new BrowserBuffer(size); }
+    static isBuffer(value) { return value instanceof BrowserBuffer; }
+    static byteLength(value, encoding) { return BrowserBuffer.from(value, encoding).byteLength; }
+    static concat(list, totalLength) {
+      const length = totalLength === undefined ? list.reduce((n, item) => n + item.length, 0) : totalLength;
+      const out = new BrowserBuffer(length); let offset = 0;
+      for (const item of list) { const part = BrowserBuffer.from(item); out.set(part.subarray(0, Math.max(0, length - offset)), offset); offset += part.length; if (offset >= length) break; }
+      return out;
+    }
+    toString(encoding = "utf8") {
+      if (encoding === "hex") return Array.from(this, b => b.toString(16).padStart(2, "0")).join("");
+      if (encoding === "base64" || encoding === "base64url") {
+        let raw = ""; for (let i = 0; i < this.length; i += 0x8000) raw += String.fromCharCode(...this.subarray(i, i + 0x8000));
+        const encoded = btoa(raw);
+        return encoding === "base64url" ? encoded.replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_") : encoded;
+      }
+      return new TextDecoder().decode(this);
+    }
+  }
+  g.Buffer = BrowserBuffer;
+})(globalThis);
+</script>
 <script type="module" src="./offline.js"></script>
 </body>
 </html>
