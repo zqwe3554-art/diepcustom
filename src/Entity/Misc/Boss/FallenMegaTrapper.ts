@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../../Game";
+import type { GameContext } from "../../../Runtime/GameContext";
 import Barrel from "../../Tank/Barrel";
 import TankDefinitions from "../../../Const/TankDefinitions";
 import AbstractBoss from "../../Boss/AbstractBoss";
@@ -31,7 +31,7 @@ export default class FallenMegaTrapper extends AbstractBoss {
     /** The speed to maintain during movement. */
     public movementSpeed = 1;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.nameData.values.name = "Fallen Mega Trapper";
