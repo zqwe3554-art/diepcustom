@@ -7,7 +7,8 @@ import { CameraEntity } from "../Native/Camera";
 import { Entity } from "../Native/Entity";
 import ObjectEntity from "../Entity/Object";
 import { Inputs } from "../Entity/Inputs";
-import { InputFlags, Tank, ColorsHexCode } from "../Const/Enums";
+import { InputFlags, Tank, Stat, StatCount, ColorsHexCode } from "../Const/Enums";
+import { getTankById } from "../Const/TankDefinitions";
 import { applyMovementInput } from "../Entity/InputController";
 import type ArenaEntity from "../Native/Arena";
 import type { GameBroadcaster, GameContext } from "./GameContext";
@@ -100,12 +101,30 @@ export default class OfflineGameRuntime implements GameContext {
     public setRepel(pressed: boolean): void {
         this.setInput(InputFlags.rightclick, pressed);
     }
+    public upgradeStat(statId: number): boolean {
+        if (!this.player || !Number.isInteger(statId) || statId < 0 || statId >= StatCount) return false;
+        const camera = this.playerCamera.cameraData;
+        if (camera.values.statsAvailable <= 0 || camera.statLevels[statId as Stat] >= camera.statLimits[statId as Stat]) return false;
+        this.playerCamera.addStat(statId as Stat, 1);
+        camera.statsAvailable -= 1;
+        return true;
+    }
+
+    public upgradeTank(tankId: number): boolean {
+        if (!this.player) return false;
+        const current = getTankById(this.player.currentTank);
+        const candidate = getTankById(tankId);
+        if (!current || !candidate || candidate.flags.devOnly) return false;
+        if (!current.upgrades.includes(tankId as Tank) || candidate.levelRequirement > this.playerCamera.cameraData.values.level) return false;
+        this.player.setTank(tankId as Tank);
+        return true;
+    }
     public getSnapshot() {
         const objects = this.entities.inner.filter((entity): entity is ObjectEntity => ObjectEntity.isObject(entity) && Entity.exists(entity));
         return {
             tick: this.tick,
             arena: { width: this.arena.width, height: this.arena.height, left: this.arena.arenaData.values.leftX, right: this.arena.arenaData.values.rightX, top: this.arena.arenaData.values.topY, bottom: this.arena.arenaData.values.bottomY },
-            player: this.player ? { x: this.player.positionData.values.x, y: this.player.positionData.values.y, health: this.player.healthData.values.health, maxHealth: this.player.healthData.values.maxHealth, level: this.player.cameraEntity.cameraData.values.level } : null,
+            player: this.player ? { x: this.player.positionData.values.x, y: this.player.positionData.values.y, health: this.player.healthData.values.health, maxHealth: this.player.healthData.values.maxHealth, level: this.playerCamera.cameraData.values.level, score: this.playerCamera.cameraData.values.score, statsAvailable: this.playerCamera.cameraData.values.statsAvailable, statLevels: Array.from({ length: StatCount }, (_, i) => this.playerCamera.cameraData.statLevels[i as Stat]), statLimits: Array.from({ length: StatCount }, (_, i) => this.playerCamera.cameraData.statLimits[i as Stat]), tankId: this.player.currentTank, tankName: this.player.definition.name, upgrades: this.player.definition.upgrades.map(id => { const definition = getTankById(id); return definition && !definition.flags.devOnly && definition.levelRequirement <= this.playerCamera.cameraData.values.level ? { id, name: definition.name, level: definition.levelRequirement } : null; }).filter(Boolean) } : null,
             entities: objects.map(entity => {
                 const worldPosition = entity.getWorldPosition();
                 return {
