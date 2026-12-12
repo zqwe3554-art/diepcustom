@@ -154,7 +154,7 @@ function updateProgression(snapshot) {
 }
 function updateLeaderboard(snapshot) {
     const rows = (snapshot.leaderboard || []).slice(0, 5);
-    const signature = rows.map(row => row.name + ":" + row.score + ":" + row.level + ":" + row.isPlayer).join("|");
+    const signature = rows.map(row => row.name + ":" + row.score + ":" + row.level + ":" + row.kills + ":" + row.deaths + ":" + row.isPlayer).join("|");
     if (signature === leaderboardSignature) return;
     leaderboardSignature = signature;
     leaderboardRows.replaceChildren();
@@ -166,7 +166,7 @@ function updateLeaderboard(snapshot) {
         rank.textContent = (index + 1) + ".";
         const name = document.createElement("span");
         name.className = "leader-name";
-        name.textContent = row.name + " · Lv " + row.level;
+        name.textContent = row.name + " · Lv " + row.level + " · K " + row.kills + " / D " + row.deaths;
         const score = document.createElement("span");
         score.className = "leader-score";
         score.textContent = Math.floor(row.score).toLocaleString();
