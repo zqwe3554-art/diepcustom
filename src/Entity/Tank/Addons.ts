@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import ObjectEntity from "../Object";
 import AutoTurret from "./AutoTurret";
 
