@@ -167,12 +167,23 @@ export default class BotController {
         // when an enemy gets too close. TankBody physics applies actual movement.
         let moveX = 0;
         let moveY = 0;
-        if (distance > this.preferredRange) {
+
+        if (distance > this.preferredRange + 100) {
+            // Close in until the target enters the bot's preferred combat range.
             moveX = dx / distance;
             moveY = dy / distance;
         } else if (distance < this.retreatRange) {
+            // Create space when an opponent gets too close.
             moveX = -dx / distance;
             moveY = -dy / distance;
+        } else {
+            // Circle the target instead of standing still while firing.
+            // Bots switch orbit direction periodically so their movement is
+            // less predictable and they do not all follow the same pattern.
+            const orbitDirection = Math.floor(tick / 100 + this.owner.id) % 2 === 0 ? 1 : -1;
+            const radialCorrection = distance > this.preferredRange ? 0.3 : -0.15;
+            moveX = (dx / distance) * radialCorrection - (dy / distance) * orbitDirection;
+            moveY = (dy / distance) * radialCorrection + (dx / distance) * orbitDirection;
         }
 
         this.setMovement(moveX, moveY);
