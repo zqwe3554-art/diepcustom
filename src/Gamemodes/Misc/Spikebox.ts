@@ -20,7 +20,7 @@ import GameServer from "../../Game";
 import ArenaEntity from "../../Native/Arena";
 
 import ShapeManager from "../../Misc/ShapeManager";
-import { Inputs } from "../../Entity/AI";
+import { Inputs } from "../../Entity/Inputs";
 import { CameraEntity } from "../../Native/Camera";
 import TankBody from "../../Entity/Tank/TankBody";
 import { Color, PhysicsFlags, StyleFlags, Tank } from "../../Const/Enums";
