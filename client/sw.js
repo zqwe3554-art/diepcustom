@@ -1,16 +1,17 @@
-const CACHE_NAME = "diepcustom-offline-v1-v3";
-const OFFLINE_ASSETS = [
-    "/offline.html",
-    "/offline.js",
-    "/offline/OfflineEntry.js",
-    "/manifest.webmanifest",
-    "/offline-icon.svg"
+const CACHE_NAME = "diepcustom-offline-v1-v4";
+const ASSET_PATHS = [
+    "./index.html",
+    "./offline.js",
+    "./offline/OfflineEntry.js",
+    "./manifest.webmanifest",
+    "./offline-icon.svg"
 ];
+const assetUrl = path => new URL(path, self.registration.scope).href;
 
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(OFFLINE_ASSETS))
+            .then(cache => cache.addAll(ASSET_PATHS.map(assetUrl)))
             .then(() => self.skipWaiting())
     );
 });
@@ -33,13 +34,13 @@ self.addEventListener("fetch", event => {
         caches.match(request).then(cached => {
             if (cached) return cached;
             return fetch(request).then(response => {
-                if (response.ok && (url.pathname === "/offline.html" || url.pathname.startsWith("/offline/") || url.pathname === "/offline.js")) {
+                if (response.ok && (url.pathname.endsWith("/index.html") || url.pathname.endsWith("/offline.js") || url.pathname.includes("/offline/"))) {
                     const copy = response.clone();
                     caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
                 }
                 return response;
             }).catch(() => {
-                if (request.mode === "navigate") return caches.match("/offline.html");
+                if (request.mode === "navigate") return caches.match(assetUrl("./index.html"));
                 throw new Error("Offline asset is not cached");
             });
         })
