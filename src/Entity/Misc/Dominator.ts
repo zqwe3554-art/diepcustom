@@ -20,7 +20,8 @@ import ArenaEntity from "../../Native/Arena";
 import ClientCamera, { CameraEntity } from "../../Native/Camera";
 
 import { Entity } from "../../Native/Entity";
-import { AI, AIState, Inputs } from "../AI";
+import { AI, AIState } from "../AI";
+import { Inputs } from "../Inputs";
 
 import ObjectEntity from "../Object";
 import LivingEntity from "../Live";
