@@ -125,7 +125,7 @@ function updateProgression(snapshot) {
     const ratio = p.levelProgressMax > 0 ? Math.max(0, Math.min(1, p.levelProgress / p.levelProgressMax)) : 1;
     xpFill.style.width = (ratio * 100) + "%";
     statsTitle.textContent = "Stats · " + p.statsAvailable + " points";
-    const signature = p.statLevels.join(",") + "|" + p.statLimits.join(",") + "|" + p.statsAvailable + "|" + p.upgrades.map(x => x ? x.id : "").join(",");
+    const signature = p.level + "|" + p.tankName + "|" + p.statLevels.join(",") + "|" + p.statLimits.join(",") + "|" + p.statsAvailable + "|" + p.upgrades.map(x => x ? x.id : "").join(",");
     if (signature === controlsSignature) return;
     controlsSignature = signature;
     statsPanel.replaceChildren();
