@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import * as util from "../../util";
+import * as util from "../../MathUtils";
 
 import type GameServer from "../../Game";
 import type { CameraEntity } from "../../Native/Camera";
