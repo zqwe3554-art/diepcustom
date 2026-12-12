@@ -8,7 +8,7 @@
     (at your option) any later version.
 */
 
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 import { CameraEntity } from "../Native/Camera";
 import { Entity } from "../Native/Entity";
 import TankBody from "./Tank/TankBody";
@@ -20,12 +20,12 @@ import { getRandomPosition } from "../MathUtils";
 
 /** Owns player-like bot tanks for a game instance. */
 export default class BotManager {
-    public readonly game: GameServer;
+    public readonly game: GameContext;
     public readonly bots: BotController[] = [];
     public targetCount = 4;
     private nextBotId = 1;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         this.game = game;
         for (let i = 0; i < this.targetCount; ++i) this.spawnBot(this.nextBotId++);
     }
