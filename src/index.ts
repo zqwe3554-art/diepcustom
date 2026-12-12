@@ -136,6 +136,30 @@ app.get("/*", (res, req) => {
                 file = config.clientLocation + "/config.js";
                 contentType = "application/javascript";
                 break;
+            case "/offline.html":
+                file = config.clientLocation + "/offline.html";
+                contentType = "text/html";
+                break;
+            case "/offline.js":
+                file = config.clientLocation + "/offline.js";
+                contentType = "application/javascript";
+                break;
+            case "/offline/OfflineEntry.js":
+                file = config.clientLocation + "/offline/OfflineEntry.js";
+                contentType = "application/javascript";
+                break;
+            case "/sw.js":
+                file = config.clientLocation + "/sw.js";
+                contentType = "application/javascript";
+                break;
+            case "/manifest.webmanifest":
+                file = config.clientLocation + "/manifest.webmanifest";
+                contentType = "application/manifest+json";
+                break;
+            case "/offline-icon.svg":
+                file = config.clientLocation + "/offline-icon.svg";
+                contentType = "image/svg+xml";
+                break;
         }
 
         res.writeHeader("Content-Type", contentType + "; charset=utf-8");
