@@ -135,7 +135,7 @@ export default class OfflineGameRuntime implements GameContext {
                 alpha: entity.styleData.values.opacity, isTank: TankBody.isTank(entity), isPlayer: entity === this.player,
                 health: entity.healthData?.values.health ?? null, maxHealth: entity.healthData?.values.maxHealth ?? null,
                 name: entity.nameData?.values.name ?? "",
-                barrels: TankBody.isTank(entity) ? entity.barrels.map(barrel => ({ x: barrel.positionData.values.x, y: barrel.positionData.values.y, angle: barrel.positionData.values.angle, length: barrel.physicsData.values.size, width: barrel.physicsData.values.width })) : []
+                barrels: TankBody.isTank(entity) ? entity.barrels.map(barrel => { const position = barrel.getWorldPosition(); return { x: position.x, y: position.y, angle: position.angle, length: barrel.physicsData.values.size, width: barrel.physicsData.values.width }; }) : []
             }; })
         };
     }
