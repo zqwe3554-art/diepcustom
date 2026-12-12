@@ -16,11 +16,11 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type GameServer from "../../Game";
 import AbstractShape from "./AbstractShape";
 
 import { Color, EntityTags } from "../../Const/Enums";
-import { shinyChance } from "../../config";
+import { shinyChance } from "../../GameConstants";
 
 export default class Square extends AbstractShape {
     public constructor(game: GameServer, shiny=Math.random() < shinyChance) {
