@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 import type Client from "../Client";
 import Writer from "../Coder/Writer";
 import TankBody from "../Entity/Tank/TankBody";
@@ -226,7 +226,7 @@ export default class ClientCamera extends CameraEntity {
     /** All entities in the view of the camera. Represented by id. */
     private view: Entity[] = [];
 
-    public constructor(game: GameServer, client: Client) {
+    public constructor(game: GameContext, client: Client) {
         super(game);
 
         this.client = client;
