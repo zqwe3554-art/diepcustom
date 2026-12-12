@@ -16,13 +16,13 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type GameServer from "../../Game";
 import LivingEntity from "../Live";
 import AbstractShape from "./AbstractShape";
 
 import { Color, PositionFlags } from "../../Const/Enums";
 import { AI, AIState } from "../AI";
-import { tps } from "../../config";
+import { tps } from "../../GameConstants";
 
 /**
  * Crasher entity class.
