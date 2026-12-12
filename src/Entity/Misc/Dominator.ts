@@ -30,7 +30,7 @@ import TeamBase from "./TeamBase";
 
 import { TeamEntity } from "./TeamEntity";
 import { Color, ColorsHexCode, NameFlags, StyleFlags, EntityTags, Tank, ClientBound } from "../../Const/Enums";
-import { randomFrom } from "../../util";
+import { randomFrom } from "../../MathUtils";
 
 /**
  * Dominator Tank
