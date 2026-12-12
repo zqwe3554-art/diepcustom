@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import type GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import ObjectEntity from "../Object";
 import LivingEntity from "../Live";
 
@@ -65,7 +65,7 @@ export default class AbstractShape extends LivingEntity {
     /** The destination for the angle of the shape's orbit - it slowly becomes this */
     protected targetTurningAngle: number = 0;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.relationsData.values.team = game.arena;
