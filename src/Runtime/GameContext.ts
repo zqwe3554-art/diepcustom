@@ -7,6 +7,14 @@ import type ArenaEntity from "../Native/Arena";
  * Call sites import this as a type so browser runtimes do not bundle
  * the Node.js GameServer implementation.
  */
+export interface GameBroadcaster {
+    u8(value: number): GameBroadcaster;
+    stringNT(value: string): GameBroadcaster;
+    u32(value: number): GameBroadcaster;
+    float(value: number): GameBroadcaster;
+    send(): void;
+}
+
 export interface GameContext {
     tick: number;
     arena: ArenaEntity;
@@ -16,5 +24,6 @@ export interface GameContext {
     clients: Set<Client>;
     clientsAwaitingSpawn: Map<Client, string>;
     gamemode: string;
+    broadcast(): GameBroadcaster;
     end(): void;
 }
