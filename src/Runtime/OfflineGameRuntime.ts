@@ -51,8 +51,9 @@ export default class OfflineGameRuntime implements GameContext {
     }
 
     /** Records player eliminations without coupling the simulation to its UI. */
-    public recordKill(killer: object): void {
+    public recordKill(killer: object, victim: object): void {
         if (killer === this.player) this.kills += 1;
+        this.bots.recordKill(killer, victim);
     }
 
     /** No-op packet sink: offline play has no connected WebSocket clients. */
@@ -141,13 +142,17 @@ export default class OfflineGameRuntime implements GameContext {
                     name: "Player",
                     score: this.playerCamera.cameraData.values.score,
                     level: this.playerCamera.cameraData.values.level,
-                    isPlayer: true
+                    isPlayer: true,
+                    kills: this.kills,
+                    deaths: this.deaths
                 },
                 ...this.bots.bots.map(bot => ({
                     name: bot.owner.nameData.values.name || "Bot",
                     score: bot.owner.cameraEntity.cameraData.values.score,
                     level: bot.owner.cameraEntity.cameraData.values.level,
-                    isPlayer: false
+                    isPlayer: false,
+                    kills: bot.stats.kills,
+                    deaths: bot.stats.deaths
                 }))
             ].sort((a, b) => b.score - a.score),
             entities: objects.map(entity => {
