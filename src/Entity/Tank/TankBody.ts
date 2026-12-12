@@ -37,7 +37,7 @@ import { sendAchievementEvent } from "../../Const/Achievements";
 import { DevTank } from "../../Const/DevTankDefinitions";
 import { Inputs } from "../Inputs";
 import { ArenaState } from "../../Native/Arena";
-import { AccessLevel, maxPlayerLevel } from "../../config";
+import { AccessLevel, maxPlayerLevel } from "../../GameConstants";
 
 /**
  * Abstract type of entity which barrels can connect to.
