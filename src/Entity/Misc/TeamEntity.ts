@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import TeamBase from "./TeamBase";
 import ObjectEntity from "../Object";
 import TankBody from "../Tank/TankBody";
@@ -58,7 +58,7 @@ export class TeamEntity extends Entity implements TeamGroupEntity {
     /** The team's spawn base. */
     public base: TeamBase | null = null;
 
-    public constructor(game: GameServer, color: Color, name: string = ColorsTeamName[color] || "UNKNOWN") {
+    public constructor(game: GameContext, color: Color, name: string = ColorsTeamName[color] || "UNKNOWN") {
         super(game);
 
         this.teamData.values.teamColor = color;
