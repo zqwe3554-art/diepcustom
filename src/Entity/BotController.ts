@@ -83,7 +83,11 @@ export default class BotController {
         else if (dx > 0.15) flags |= InputFlags.right;
 
         this.owner.inputs.flags = flags;
-        applyMovementInput(this.owner.inputs);
+        if (dx || dy) {
+            applyMovementInput(this.owner.inputs);
+        } else {
+            this.owner.inputs.movement.magnitude = 0;
+        }
     }
 
     public tick(tick: number): void {
