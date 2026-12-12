@@ -23,7 +23,7 @@ import TeamBase from "./TeamBase";
 import { BarrelBase } from "../Tank/TankBody";
 import { Color, StyleFlags, PhysicsFlags } from "../../Const/Enums";
 import { BarrelDefinition } from "../../Const/TankDefinitions";
-import { Inputs } from "../AI";
+import { Inputs } from "../Inputs";
 import { CameraEntity } from "../../Native/Camera";
 
 /**
