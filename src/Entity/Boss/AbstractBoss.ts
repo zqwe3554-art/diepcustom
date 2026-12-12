@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import ObjectEntity from "../Object";
 import LivingEntity from "../Live";
 import Barrel from "../Tank/Barrel";
@@ -115,7 +115,7 @@ export default class AbstractBoss extends LivingEntity {
     /** The thing that controls map wide movement. */
     protected movementControl = new BossMovementControl(this)
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.relationsData.values.team = this.cameraEntity;
