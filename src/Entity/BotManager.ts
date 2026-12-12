@@ -16,6 +16,7 @@ import { Inputs } from "./Inputs";
 import BotController from "./BotController";
 import { Tank } from "../Const/Enums";
 import { TeamEntity } from "./Misc/TeamEntity";
+import { getRandomPosition } from "../util";
 
 /** Owns player-like bot tanks for a game instance. */
 export default class BotManager {
@@ -62,9 +63,12 @@ export default class BotManager {
             arena.purpleTeamEntity
         ].filter((team): team is TeamEntity => TeamEntity.isTeam(team));
 
-        if (teams.length) TeamEntity.setTeam(teams[(index - 1) % teams.length], tank);
+        const team = teams.length ? teams[(index - 1) % teams.length] : null;
+        if (team) TeamEntity.setTeam(team, tank);
 
-        const position = this.game.arena.findSpawnLocation();
+        const position = team?.base
+            ? getRandomPosition(team.base)
+            : this.game.arena.findSpawnLocation();
         tank.positionData.values.x = position.x;
         tank.positionData.values.y = position.y;
 
