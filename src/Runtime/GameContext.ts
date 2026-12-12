@@ -26,5 +26,6 @@ export interface GameContext {
     clientsAwaitingSpawn: Map<Client, string>;
     gamemode: string;
     broadcast(): GameBroadcaster;
+    broadcastMessage(text: string, color?: number, time?: number, id?: string): void;
     end(): void;
 }
