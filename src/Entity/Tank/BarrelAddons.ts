@@ -33,7 +33,7 @@ import Barrel from "./Barrel";
 
 export class BarrelAddon {
     /** The current game server */
-    protected game: GameServer; 
+    protected game: GameContext; 
     /** Helps the class determine size  */
     protected owner: Barrel;
 
