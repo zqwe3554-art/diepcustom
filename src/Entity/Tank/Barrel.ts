@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import * as util from "../../util";
+
 
 import Bullet from "./Projectile/Bullet";
 import Trap from "./Projectile/Trap";
@@ -200,7 +200,7 @@ export default class Barrel extends ObjectEntity {
                 projectile = new CrocSkimmer(this, this.tank, tankDefinition, angle);
                 break;
             default:
-                util.log("Ignoring attempt to spawn projectile of type " + this.definition.bullet.type);
+                console.warn("Ignoring attempt to spawn projectile of type " + this.definition.bullet.type);
                 break;
         }
 
