@@ -16,7 +16,7 @@ import { Inputs } from "./Inputs";
 import BotController from "./BotController";
 import { Tank } from "../Const/Enums";
 import { TeamEntity } from "./Misc/TeamEntity";
-import { getRandomPosition } from "../util";
+import { getRandomPosition } from "../MathUtils";
 
 /** Owns player-like bot tanks for a game instance. */
 export default class BotManager {
