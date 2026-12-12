@@ -198,7 +198,7 @@ export default class TankBody extends LivingEntity implements BarrelBase {
 
     /** See LivingEntity.onKill */
     public onKill(entity: LivingEntity, weapon: LivingEntity) {
-        this.game.recordKill?.(this);
+        this.game.recordKill?.(this, entity);
         if (Entity.exists(this.cameraEntity.cameraData.values.player) && entity !== this) {
             this.cameraEntity.addScore(entity.scoreReward);
         }
