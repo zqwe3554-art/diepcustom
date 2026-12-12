@@ -144,7 +144,12 @@ function draw(snapshot) {
         ctx.fillStyle = e.color || "#999";
         ctx.strokeStyle = "#555";
         ctx.lineWidth = 4;
-        polygon(e.sides, e.size);
+        if (e.sides === 2) {
+            ctx.beginPath();
+            ctx.rect(-e.size / 2, -Math.max(5, e.width / 2), e.size, Math.max(10, e.width));
+        } else {
+            polygon(e.sides, e.size);
+        }
         ctx.fill(); ctx.stroke();
         if (e.isTank && e.health !== null && e.maxHealth > 0) {
             ctx.rotate(-(e.angle || 0));
