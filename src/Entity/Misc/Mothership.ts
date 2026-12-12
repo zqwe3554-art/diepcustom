@@ -17,9 +17,9 @@
 */
 
 import { ClientInputs } from "../../Client";
-import { tps } from "../../config";
+import { tps } from "../../GameConstants";
 import { Color, Tank, Stat, ColorsHexCode, ClientBound, TeamFlags } from "../../Const/Enums";
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import { ArenaState } from "../../Native/Arena";
 import { CameraEntity } from "../../Native/Camera";
 import { AI, AIState } from "../AI";
@@ -40,7 +40,7 @@ export default class Mothership extends TankBody {
     /** If the mothership's AI ever gets possessed, this is the tick that the possession started. */
     public possessionStartTick: number = -1;
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
 
         const inputs = new Inputs();
         const camera = new CameraEntity(game);
