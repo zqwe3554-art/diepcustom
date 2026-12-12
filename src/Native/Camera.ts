@@ -36,6 +36,14 @@ import { maxPlayerLevel } from "../config";
  * Represents any entity with a camera field group.
  */
 export class CameraEntity extends Entity {
+    /** Calculates the amount of stats available at a specific level. */
+    public static calculateStatCount(level: number) {
+        if (level <= 0) return 0;
+        if (level <= 28) return level - 1;
+
+        return Math.floor(level / 3) + 18;
+    }
+
     /** Always existant camera field group. Present in all GUI/camera entities. */
     public cameraData: CameraGroup = new CameraGroup(this);
     
