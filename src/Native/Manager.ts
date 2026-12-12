@@ -27,7 +27,7 @@ import HashGrid from "../Physics/HashGrid";
 import { CameraEntity } from "./Camera";
 import { Entity } from "./Entity";
 import { AI } from "../Entity/AI";
-import { removeFast } from "../util";
+import { removeFast } from "../MathUtils";
 import { EntityTags } from "../Const/Enums";
 
 /**
