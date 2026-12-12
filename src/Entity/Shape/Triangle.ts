@@ -23,7 +23,7 @@ import { Color, EntityTags } from "../../Const/Enums";
 import { shinyChance } from "../../GameConstants";
 
 export default class Triangle extends AbstractShape {
-    public constructor(game: GameServer, shiny=Math.random() < shinyChance) {
+    public constructor(game: GameContext, shiny=Math.random() < shinyChance) {
         super(game);
         
         this.nameData.values.name = "Triangle";
