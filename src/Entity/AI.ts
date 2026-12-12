@@ -61,7 +61,7 @@ export class AI {
     /** The entity's whose AI is `this`. */
     public owner: ObjectEntity;
     /** The current game. */
-    public game: GameServer;
+    public game: GameContext;
     /** The AI's target. */
     public target: ObjectEntity | null = null;
     /** The speed at which the ai's owner can move. */
