@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import * as util from "../util";
+import * as util from "../MathUtils";
 import GameServer from "../Game";
 import Vector from "../Physics/Vector";
 
