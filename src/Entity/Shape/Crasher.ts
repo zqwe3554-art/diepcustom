@@ -36,7 +36,7 @@ export default class Crasher extends AbstractShape {
     /** The max speed the crasher can move when targetting a player.s */
     private targettingSpeed: number;
 
-    public constructor(game: GameServer, large=false) {
+    public constructor(game: GameContext, large=false) {
         super(game);
 
         this.nameData.values.name = "Crasher";
