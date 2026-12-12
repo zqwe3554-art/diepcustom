@@ -49,13 +49,16 @@ export default class BotController {
         const owner = this.owner;
         const ownerPosition = owner.getWorldPosition();
         const ownTeam = owner.relationsData.values.team;
-        let closest: ObjectEntity | null = null;
-        let closestDistance = this.viewRange * this.viewRange;
+        let closestTank: ObjectEntity | null = null;
+        let closestTankDistance = this.viewRange * this.viewRange;
+        let closestObject: ObjectEntity | null = null;
+        let closestObjectDistance = this.viewRange * this.viewRange;
 
         for (const candidate of owner.game.entities.inner) {
             if (!ObjectEntity.isObject(candidate) || !Entity.exists(candidate)) continue;
             if (candidate === owner || candidate.rootParent === owner) continue;
             if (!candidate.isPhysical || !candidate.healthData) continue;
+            if (candidate.healthData.values.health <= 0 || candidate.deletionAnimation) continue;
             if (candidate.physicsData.values.sides === 0) continue;
             if (candidate.relationsData.values.team === ownTeam) continue;
             if (candidate.relationsData.values.owner !== null &&
@@ -65,13 +68,19 @@ export default class BotController {
             const dy = candidate.positionData.values.y - ownerPosition.y;
             const distance = dx * dx + dy * dy;
 
-            if (distance < closestDistance) {
-                closest = candidate;
-                closestDistance = distance;
+            if (TankBody.isTank(candidate)) {
+                if (distance < closestTankDistance) {
+                    closestTank = candidate;
+                    closestTankDistance = distance;
+                }
+            } else if (distance < closestObjectDistance) {
+                closestObject = candidate;
+                closestObjectDistance = distance;
             }
         }
 
-        return closest;
+        // Prefer hostile tanks when one is visible; otherwise farm nearby shapes.
+        return closestTank ?? closestObject;
     }
 
     private setMovement(dx: number, dy: number): void {
