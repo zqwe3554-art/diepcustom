@@ -174,7 +174,9 @@ function draw(snapshot) {
         if (e.isTank) {
             for (const barrel of e.barrels) {
                 ctx.save();
-                ctx.translate(barrel.x - e.x, barrel.y - e.y);
+                const dx = barrel.x - e.x, dy = barrel.y - e.y;
+                const rotation = -(e.angle || 0);
+                ctx.translate(Math.cos(rotation) * dx - Math.sin(rotation) * dy, Math.sin(rotation) * dx + Math.cos(rotation) * dy);
                 ctx.rotate(barrel.angle - (e.angle || 0));
                 ctx.fillStyle = "#999";
                 ctx.strokeStyle = "#555";
