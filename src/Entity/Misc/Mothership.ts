@@ -22,7 +22,8 @@ import { Color, Tank, Stat, ColorsHexCode, ClientBound, TeamFlags } from "../../
 import GameServer from "../../Game";
 import { ArenaState } from "../../Native/Arena";
 import { CameraEntity } from "../../Native/Camera";
-import { AI, AIState, Inputs } from "../AI";
+import { AI, AIState } from "../AI";
+import { Inputs } from "../Inputs";
 import Live from "../Live";
 import TankBody from "../Tank/TankBody";
 import { TeamEntity } from "./TeamEntity";
