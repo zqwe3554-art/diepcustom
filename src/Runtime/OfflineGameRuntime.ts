@@ -3,7 +3,7 @@ import EntityManager from "../Native/Manager";
 import FFAArena from "../Gamemodes/FFA";
 import BotManager from "../Entity/BotManager";
 import type ArenaEntity from "../Native/Arena";
-import type { GameContext } from "./GameContext";
+import type { GameBroadcaster, GameContext } from "./GameContext";
 
 /**
  * Minimal in-process host for running the existing simulation without
@@ -25,6 +25,18 @@ export default class OfflineGameRuntime implements GameContext {
         this.entities = new EntityManager(this);
         this.arena = new FFAArena(this);
         this.bots = new BotManager(this);
+    }
+
+    /** No-op packet sink: offline play has no connected WebSocket clients. */
+    public broadcast(): GameBroadcaster {
+        const sink: GameBroadcaster = {
+            u8: () => sink,
+            stringNT: () => sink,
+            u32: () => sink,
+            float: () => sink,
+            send: () => {}
+        };
+        return sink;
     }
 
     /** Advances one deterministic simulation tick. */
