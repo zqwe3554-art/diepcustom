@@ -24,7 +24,8 @@ import TankBody from "../Tank/TankBody";
 
 import { ClientBound, Color, PositionFlags, NameFlags, EntityTags } from "../../Const/Enums";
 import { VectorAbstract } from "../../Physics/Vector";
-import { AI, AIState, Inputs } from "../AI";
+import { AI, AIState } from "../AI";
+import { Inputs } from "../Inputs";
 import { NameGroup } from "../../Native/FieldGroups";
 import { Entity } from "../../Native/Entity";
 import { CameraEntity } from "../../Native/Camera";
