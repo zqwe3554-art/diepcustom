@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import { PI2 } from "../util";
+import { PI2 } from "../MathUtils";
 import { TankDefinition } from "./TankDefinitions";
 
 /**
