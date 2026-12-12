@@ -158,10 +158,12 @@ function draw(snapshot) {
     ctx.setTransform(dpr * view.scale,0,0,dpr * view.scale,w/2 - view.x*dpr*view.scale,h/2 - view.y*dpr*view.scale);
     const left = snapshot.arena.left, right = snapshot.arena.right, top = snapshot.arena.top, bottom = snapshot.arena.bottom;
     ctx.strokeStyle = "#d8d8d8"; ctx.lineWidth = 2 / view.scale;
-    for (let x = Math.floor((view.x-2200)/100)*100; x < view.x+2200; x+=100) {
+    const halfWidth = innerWidth / view.scale / 2;
+    const halfHeight = innerHeight / view.scale / 2;
+    for (let x = Math.floor((view.x-halfWidth)/100)*100; x < view.x+halfWidth; x+=100) {
         ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,bottom); ctx.stroke();
     }
-    for (let y = Math.floor((view.y-1400)/100)*100; y < view.y+1400; y+=100) {
+    for (let y = Math.floor((view.y-halfHeight)/100)*100; y < view.y+halfHeight; y+=100) {
         ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(right,y); ctx.stroke();
     }
     ctx.strokeStyle = "#999"; ctx.lineWidth = 10;
