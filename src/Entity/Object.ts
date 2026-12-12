@@ -17,7 +17,7 @@
 */
 
 import * as util from "../MathUtils";
-import GameServer from "../Game";
+import type GameServer from "../Game";
 import Vector from "../Physics/Vector";
 
 import { PhysicsGroup, PositionGroup, RelationsGroup, StyleGroup } from "../Native/FieldGroups";
