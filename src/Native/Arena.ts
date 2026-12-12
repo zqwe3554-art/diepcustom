@@ -32,7 +32,7 @@ import { TeamEntity, TeamGroupEntity } from "../Entity/Misc/TeamEntity";
 
 import type Client from "../Client";
 
-import { countdownDuration, factorySpawnChance, scoreboardUpdateInterval } from "../config";
+import { countdownDuration, factorySpawnChance, scoreboardUpdateInterval } from "../GameConstants";
 
 export const enum ArenaState {
     /** Countdown, waiting for players screen */
