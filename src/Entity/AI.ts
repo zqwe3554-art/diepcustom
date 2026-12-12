@@ -21,6 +21,7 @@ import Vector, { VectorAbstract } from "../Physics/Vector";
 import ObjectEntity from "./Object";
 
 import { InputFlags, PhysicsFlags } from "../Const/Enums";
+import { Inputs } from "./Inputs";
 import { Entity } from "../Native/Entity";
 import { PhysicsGroup, PositionGroup, RelationsGroup } from "../Native/FieldGroups";
 import PackedEntitySet from "../Physics/PackedEntitySet";
@@ -37,32 +38,6 @@ export const enum AIState {
     idle = 0,
     hasTarget = 1,
     possessed = 3
-}
-
-/**
- * Inputs are the shared thing between AIs and Clients. Both use inputs
- * and both can replace eachother.
- */
-export class Inputs {
-    /**
-     * InputFlags.
-     */
-    public flags = 0;
-    /** Mouse position */
-    public mouse: Vector = new Vector();
-    /** Movement direction */
-    public movement: Vector = new Vector();
-    /** Whether the inputs are deleted or not. */
-    public deleted = false;
-
-    public constructor() { }
-
-    public attemptingShot(): boolean {
-        return !!(this.flags & InputFlags.leftclick);
-    }
-    public attemptingRepel(): boolean {
-        return !!(this.flags & InputFlags.rightclick);
-    }
 }
 
 /**
