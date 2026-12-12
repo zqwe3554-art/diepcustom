@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../Game";
+import type { GameContext } from "../../Runtime/GameContext";
 import Barrel from "../Tank/Barrel";
 import AbstractBoss from "./AbstractBoss";
 
@@ -56,7 +56,7 @@ const GUARDIAN_SIZE = 135;
  * Class which represents the boss "Guardian"
  */
 export default class Guardian extends AbstractBoss {
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.nameData.values.name = "Guardian";
