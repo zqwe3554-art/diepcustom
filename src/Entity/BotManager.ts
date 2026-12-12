@@ -111,11 +111,13 @@ export default class BotManager {
         for (let i = this.bots.length - 1; i >= 0; --i) {
             const bot = this.bots[i];
             if (!Entity.exists(bot.owner) || !Entity.exists(bot.owner.cameraEntity)) {
-                this.progressionByName.set(bot.owner.nameData.values.name || "Bot", {
-                    score: bot.owner.cameraEntity.cameraData.values.score,
-                    tankId: bot.owner.currentTank,
-                    statLevels: Array.from(bot.owner.cameraEntity.cameraData.statLevels.values)
-                });
+                if (Entity.exists(bot.owner.cameraEntity)) {
+                    this.progressionByName.set(bot.owner.nameData.values.name || "Bot", {
+                        score: bot.owner.cameraEntity.cameraData.values.score,
+                        tankId: bot.owner.currentTank,
+                        statLevels: Array.from(bot.owner.cameraEntity.cameraData.statLevels.values)
+                    });
+                }
                 bot.stop();
                 if (Entity.exists(bot.owner.cameraEntity)) bot.owner.cameraEntity.delete();
                 this.bots.splice(i, 1);
