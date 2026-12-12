@@ -17,7 +17,7 @@
 */
 
 import ObjectEntity from "../Entity/Object";
-import type GameServer from "../Game";
+import type { GameContext } from "../Runtime/GameContext";
 import CollisionManager from "./CollisionManager";
 import PackedEntitySet from "./PackedEntitySet";
 
@@ -27,7 +27,7 @@ const MAX_ENTITY_COUNT = 16384;
 const MAX_ENTITY_ID_BITS = 14;
 
 export default class HashGrid implements CollisionManager {
-    private game: GameServer;
+    private game: GameContext;
 
     // Used to localize result value of HashGrid methods
     private resultSet: PackedEntitySet = new PackedEntitySet();
@@ -43,7 +43,7 @@ export default class HashGrid implements CollisionManager {
     private gameTopY: number = 0
     private collisionPairsSeen = new Uint32Array(MAX_ENTITY_COUNT * (MAX_ENTITY_COUNT - 1) / 2 / 32)
 
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         this.game = game;
     }
 
