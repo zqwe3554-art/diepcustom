@@ -43,7 +43,7 @@ export default class BotManager {
         camera.relationsData.values.parent = tank;
 
         tank.setTank(Tank.Basic);
-        tank.nameData.values.name = `Bot ${index + 1}`;
+        tank.nameData.values.name = `Bot ${index}`;
 
         const position = this.game.arena.findSpawnLocation();
         tank.positionData.values.x = position.x;
@@ -57,6 +57,7 @@ export default class BotManager {
             const bot = this.bots[i];
             if (!Entity.exists(bot.owner) || !Entity.exists(bot.owner.cameraEntity)) {
                 bot.stop();
+                if (Entity.exists(bot.owner.cameraEntity)) bot.owner.cameraEntity.delete();
                 this.bots.splice(i, 1);
                 continue;
             }
