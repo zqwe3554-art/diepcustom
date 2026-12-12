@@ -1,4 +1,4 @@
-const CACHE_NAME = "diepcustom-offline-v1-v4";
+const CACHE_NAME = "diepcustom-offline-v1-v5";
 const ASSET_PATHS = [
     "./index.html",
     "./offline.js",
