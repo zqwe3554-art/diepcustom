@@ -172,16 +172,25 @@ function draw(snapshot) {
         ctx.rotate(e.angle || 0);
         ctx.globalAlpha = Math.max(0,Math.min(1,e.alpha ?? 1));
         if (e.isTank) {
-            ctx.fillStyle = "#999";
-            ctx.strokeStyle = "#555";
-            ctx.lineWidth = 3;
-            ctx.fillRect(-e.size*.7,-e.size*.18,e.size*1.55,e.size*.36);
-            ctx.strokeRect(-e.size*.7,-e.size*.18,e.size*1.55,e.size*.36);
+            for (const barrel of e.barrels) {
+                ctx.save();
+                ctx.translate(barrel.x - e.x, barrel.y - e.y);
+                ctx.rotate(barrel.angle - (e.angle || 0));
+                ctx.fillStyle = "#999";
+                ctx.strokeStyle = "#555";
+                ctx.lineWidth = 3;
+                ctx.fillRect(0, -Math.max(5, barrel.width / 2), barrel.length, Math.max(10, barrel.width));
+                ctx.strokeRect(0, -Math.max(5, barrel.width / 2), barrel.length, Math.max(10, barrel.width));
+                ctx.restore();
+            }
         }
         ctx.fillStyle = e.color || "#999";
         ctx.strokeStyle = "#555";
         ctx.lineWidth = 4;
-        if (e.sides === 2) {
+        if (e.sides === 1 || e.sides === 0) {
+            ctx.beginPath();
+            ctx.arc(0, 0, e.size, 0, Math.PI * 2);
+        } else if (e.sides === 2) {
             ctx.beginPath();
             ctx.rect(-e.size / 2, -Math.max(5, e.width / 2), e.size, Math.max(10, e.width));
         } else {
