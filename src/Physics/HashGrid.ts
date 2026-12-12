@@ -17,7 +17,7 @@
 */
 
 import ObjectEntity from "../Entity/Object";
-import GameServer from "../Game";
+import type GameServer from "../Game";
 import CollisionManager from "./CollisionManager";
 import PackedEntitySet from "./PackedEntitySet";
 
