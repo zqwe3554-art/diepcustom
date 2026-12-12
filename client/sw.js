@@ -1,4 +1,4 @@
-const CACHE_NAME = "diepcustom-offline-v1";
+const CACHE_NAME = "diepcustom-offline-v1-v2";
 const OFFLINE_ASSETS = [
     "/offline.html",
     "/offline.js",
