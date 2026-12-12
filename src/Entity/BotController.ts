@@ -19,7 +19,8 @@
 import TankBody from "./Tank/TankBody";
 import ObjectEntity from "./Object";
 import { Entity } from "../Native/Entity";
-import { InputFlags } from "../Const/Enums";
+import { InputFlags, Stat } from "../Const/Enums";
+import { getTankById } from "../Const/TankDefinitions";
 import { applyMovementInput } from "./InputController";
 
 /**
@@ -38,6 +39,7 @@ export default class BotController {
 
     private target: ObjectEntity | null = null;
     private nextTargetScan = 0;
+    private nextUpgradeCheck = 0;
 
     public constructor(owner: TankBody) {
         this.owner = owner;
@@ -90,7 +92,44 @@ export default class BotController {
         }
     }
 
+    private progress(): void {
+        const camera = this.owner.cameraEntity;
+        const stats = camera.cameraData.values.statLevels.values;
+        const limits = camera.cameraData.values.statLimits.values;
+        const priority = [
+            Stat.Reload,
+            Stat.BulletDamage,
+            Stat.BulletPenetration,
+            Stat.MaxHealth,
+            Stat.BulletSpeed,
+            Stat.MovementSpeed,
+            Stat.HealthRegen,
+            Stat.BodyDamage
+        ];
+
+        while (camera.cameraData.values.statsAvailable > 0) {
+            const stat = priority.find(id => stats[id] < limits[id]);
+            if (stat === undefined) break;
+            camera.addStat(stat, 1);
+            camera.cameraData.statsAvailable -= 1;
+        }
+
+        const definition = getTankById(this.owner.currentTank);
+        if (!definition) return;
+        const availableUpgrade = definition.upgrades.find(id => {
+            const candidate = getTankById(id);
+            return !!candidate && !candidate.flags.devOnly &&
+                candidate.levelRequirement <= camera.cameraData.values.level;
+        });
+        if (availableUpgrade !== undefined) this.owner.setTank(availableUpgrade);
+    }
+
     public tick(tick: number): void {
+        if (tick >= this.nextUpgradeCheck) {
+            this.progress();
+            this.nextUpgradeCheck = tick + 20;
+        }
+
         if (tick >= this.nextTargetScan || !Entity.exists(this.target)) {
             this.target = this.findTarget();
             this.nextTargetScan = tick + 8;
