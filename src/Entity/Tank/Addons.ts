@@ -41,7 +41,7 @@ import { CameraEntity } from "../../Native/Camera";
  */
 export class Addon {
     /** The current game server */
-    protected game: GameServer;
+    protected game: GameContext;
     /** Helps the class determine size ratio as well as who is the owner */
     protected owner: BarrelBase;
 
@@ -148,7 +148,7 @@ export class GuardObject extends ObjectEntity implements BarrelBase {
     /** Radians per tick, how many radians the guard will rotate in a tick */
     public radiansPerTick: number;
 
-    public constructor(game: GameServer, owner: BarrelBase, sides: number, scaleFactor: number, offsetAngle: number, radiansPerTick: number) {
+    public constructor(game: GameContext, owner: BarrelBase, sides: number, scaleFactor: number, offsetAngle: number, radiansPerTick: number) {
         super(game);
 
         this.owner = owner;
