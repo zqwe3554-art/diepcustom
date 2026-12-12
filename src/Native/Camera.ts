@@ -18,7 +18,7 @@
 
 import type { GameContext } from "../Runtime/GameContext";
 import type Client from "../Client";
-import Writer from "../Coder/Writer";
+import type Writer from "../Coder/Writer";
 import TankBody from "../Entity/Tank/TankBody";
 import ObjectEntity from "../Entity/Object";
 
