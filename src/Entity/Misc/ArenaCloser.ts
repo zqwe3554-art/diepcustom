@@ -21,7 +21,8 @@ import TankBody from "../Tank/TankBody";
 
 import { Color, PhysicsFlags, PositionFlags, Stat, Tank } from "../../Const/Enums";
 import { CameraEntity } from "../../Native/Camera";
-import { AI, AIState, Inputs } from "../AI";
+import { AI, AIState } from "../AI";
+import { Inputs } from "../Inputs";
 
 /**
  * Represents the Arena Closers that end the game.
