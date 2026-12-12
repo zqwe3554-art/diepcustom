@@ -8,7 +8,7 @@
     (at your option) any later version.
 */
 
-import GameServer from "../Game";
+import type GameServer from "../Game";
 import { CameraEntity } from "../Native/Camera";
 import { Entity } from "../Native/Entity";
 import TankBody from "./Tank/TankBody";
@@ -21,10 +21,11 @@ export default class BotManager {
     public readonly game: GameServer;
     public readonly bots: BotController[] = [];
     public targetCount = 4;
+    private nextBotId = 1;
 
     public constructor(game: GameServer) {
         this.game = game;
-        for (let i = 0; i < this.targetCount; ++i) this.spawnBot(i);
+        for (let i = 0; i < this.targetCount; ++i) this.spawnBot(this.nextBotId++);
     }
 
     private spawnBot(index: number): void {
@@ -61,6 +62,9 @@ export default class BotManager {
             }
             bot.tick(tick);
         }
+
+        // Keep the arena populated after a bot is destroyed.
+        while (this.bots.length < this.targetCount) this.spawnBot(this.nextBotId++);
     }
 
     public get activeCount(): number {
