@@ -103,4 +103,130 @@ window.setupInput = () => {
     }
 
     window.onresize()
+
+
+    // Touch controls for phones and tablets. Desktop mouse/keyboard input stays unchanged.
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+        const style = document.createElement("style");
+        style.textContent = `
+            .dc-touch-stick {
+                position: fixed; z-index: 20; bottom: max(22px, env(safe-area-inset-bottom));
+                width: 142px; height: 142px; border: 2px solid rgba(255,255,255,.38);
+                border-radius: 50%; background: rgba(20,20,20,.24); touch-action: none;
+                user-select: none; -webkit-user-select: none; pointer-events: auto;
+            }
+            .dc-touch-stick.left { left: max(18px, env(safe-area-inset-left)); }
+            .dc-touch-stick.right { right: max(18px, env(safe-area-inset-right)); }
+            .dc-touch-knob {
+                position: absolute; left: 50%; top: 50%; width: 54px; height: 54px;
+                margin: -27px 0 0 -27px; border: 2px solid rgba(255,255,255,.7);
+                border-radius: 50%; background: rgba(220,220,220,.28);
+                pointer-events: none;
+            }
+            @media (orientation: landscape) {
+                .dc-touch-stick { width: 124px; height: 124px; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        const controls = document.createElement("div");
+        controls.id = "dc-touch-controls";
+        controls.innerHTML = '<div class="dc-touch-stick left" aria-label="Move"><div class="dc-touch-knob"></div></div><div class="dc-touch-stick right" aria-label="Aim and fire"><div class="dc-touch-knob"></div></div>';
+        document.body.appendChild(controls);
+
+        const leftStick = controls.children[0];
+        const rightStick = controls.children[1];
+        const leftKnob = leftStick.firstElementChild;
+        const rightKnob = rightStick.firstElementChild;
+        const movementKeys = { up: 87, down: 83, left: 65, right: 68 };
+        const heldMovement = new Set();
+        let leftPointer = null;
+        let rightPointer = null;
+
+        const setMovement = (x, y) => {
+            const next = new Set();
+            if (y < -0.32) next.add("up");
+            if (y > 0.32) next.add("down");
+            if (x < -0.32) next.add("left");
+            if (x > 0.32) next.add("right");
+            for (const key of heldMovement) {
+                if (!next.has(key)) window.input.keyUp(movementKeys[key]);
+            }
+            for (const key of next) {
+                if (!heldMovement.has(key)) window.input.keyDown(movementKeys[key]);
+            }
+            heldMovement.clear();
+            for (const key of next) heldMovement.add(key);
+        };
+
+        const moveStick = (stick, knob, event, isMovement) => {
+            const rect = stick.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            let dx = event.clientX - cx;
+            let dy = event.clientY - cy;
+            const max = rect.width * 0.34;
+            const distance = Math.hypot(dx, dy);
+            if (distance > max) {
+                dx = dx / distance * max;
+                dy = dy / distance * max;
+            }
+            knob.style.transform = `translate(${dx}px, ${dy}px)`;
+            if (isMovement) {
+                setMovement(dx / max, dy / max);
+            } else {
+                window.input.mouse(event.clientX * scale, event.clientY * scale);
+            }
+        };
+
+        leftStick.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            if (leftPointer !== null) return;
+            leftPointer = event.pointerId;
+            leftStick.setPointerCapture(event.pointerId);
+            moveStick(leftStick, leftKnob, event, true);
+        });
+        leftStick.addEventListener("pointermove", event => {
+            if (event.pointerId === leftPointer) moveStick(leftStick, leftKnob, event, true);
+        });
+        const releaseLeft = event => {
+            if (event.pointerId !== leftPointer) return;
+            leftPointer = null;
+            leftKnob.style.transform = "";
+            setMovement(0, 0);
+        };
+        leftStick.addEventListener("pointerup", releaseLeft);
+        leftStick.addEventListener("pointercancel", releaseLeft);
+
+        rightStick.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            if (rightPointer !== null) return;
+            rightPointer = event.pointerId;
+            rightStick.setPointerCapture(event.pointerId);
+            moveStick(rightStick, rightKnob, event, false);
+            window.input.keyDown(1);
+        });
+        rightStick.addEventListener("pointermove", event => {
+            if (event.pointerId === rightPointer) moveStick(rightStick, rightKnob, event, false);
+        });
+        const releaseRight = event => {
+            if (event.pointerId !== rightPointer) return;
+            rightPointer = null;
+            rightKnob.style.transform = "";
+            window.input.keyUp(1);
+        };
+        rightStick.addEventListener("pointerup", releaseRight);
+        rightStick.addEventListener("pointercancel", releaseRight);
+
+        window.addEventListener("blur", () => {
+            for (const key of heldMovement) window.input.keyUp(movementKeys[key]);
+            heldMovement.clear();
+            if (rightPointer !== null) window.input.keyUp(1);
+            rightPointer = null;
+            leftPointer = null;
+            leftKnob.style.transform = "";
+            rightKnob.style.transform = "";
+        });
+    }
+
 }
