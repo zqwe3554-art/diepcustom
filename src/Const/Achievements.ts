@@ -17,11 +17,11 @@
 */
 
 import _Achievements from "./Achievements.json";
-import Client from "../Client";
+import type Client from "../Client";
 import Writer from "../Coder/Writer";
 import { ClientBound, Tank } from "./Enums";
 import { DevTank } from "./DevTankDefinitions";
-import { enableAchievements } from "../config";
+import { enableAchievements } from "../GameConstants";
 
 const NAME_SEED = 170;
 const DESC_SEED = 221;
