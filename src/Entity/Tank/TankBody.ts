@@ -35,7 +35,7 @@ import { Addon, AddonById } from "./Addons";
 import { getTankById, TankDefinition, visibilityRateDamage } from "../../Const/TankDefinitions";
 import { sendAchievementEvent } from "../../Const/Achievements";
 import { DevTank } from "../../Const/DevTankDefinitions";
-import { Inputs } from "../AI";
+import { Inputs } from "../Inputs";
 import { ArenaState } from "../../Native/Arena";
 import { AccessLevel, maxPlayerLevel } from "../../config";
 
