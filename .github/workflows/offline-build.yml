@@ -6,9 +6,21 @@ on:
   pull_request:
     branches: [offline-singleplayer]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
 jobs:
   offline-build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,3 +29,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Prepare static game site
+        run: |
+          mkdir -p _site/offline
+          cp client/offline.html _site/index.html
+          cp client/offline.js client/sw.js client/manifest.webmanifest client/offline-icon.svg _site/
+          cp client/offline/OfflineEntry.js _site/offline/OfflineEntry.js
+      - name: Configure GitHub Pages
+        if: github.event_name == 'push'
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
+        id: deployment
+        uses: actions/deploy-pages@v4
