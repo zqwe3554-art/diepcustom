@@ -33,7 +33,7 @@ export default class Pentagon extends AbstractShape {
     protected static BASE_ORBIT = AbstractShape.BASE_ORBIT / 2;
     protected static BASE_VELOCITY = AbstractShape.BASE_VELOCITY / 2;
 
-    public constructor(game: GameServer, isAlpha=false, shiny=(Math.random() < shinyChance) && !isAlpha) {
+    public constructor(game: GameContext, isAlpha=false, shiny=(Math.random() < shinyChance) && !isAlpha) {
         super(game);
         
         this.nameData.values.name = isAlpha ? "Alpha Pentagon" : "Pentagon";
