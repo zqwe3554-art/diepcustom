@@ -1,4 +1,4 @@
-import OfflineGameRuntime from "./offline/OfflineEntry.mjs";
+import { OfflineGameRuntime } from "./offline/OfflineEntry.mjs";
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
