@@ -22,7 +22,7 @@ import ArenaEntity from "../../Native/Arena";
 import ShapeManager from "../../Misc/ShapeManager";
 import TankBody from "../../Entity/Tank/TankBody";
 import { CameraEntity } from "../../Native/Camera";
-import { Inputs } from "../../Entity/AI";
+import { Inputs } from "../../Entity/Inputs";
 import { DevTank } from "../../Const/DevTankDefinitions";
 import { ArenaFlags, Tank } from "../../Const/Enums";
 import Client from "../../Client";
