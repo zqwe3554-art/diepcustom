@@ -16,7 +16,7 @@
     along with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-import GameServer from "../../../Game";
+import type { GameContext } from "../../../Runtime/GameContext";
 import { AIState } from "../../AI";
 import AbstractBoss from "../../Boss/AbstractBoss";
 
@@ -26,7 +26,7 @@ import { AddonById } from "../../Tank/Addons";
  * Class which represents the a funny Fallen Spike boss
  */
 export default class FallenSpike extends AbstractBoss {
-    public constructor(game: GameServer) {
+    public constructor(game: GameContext) {
         super(game);
 
         this.movementSpeed = 3.0;
