@@ -27,5 +27,6 @@ export interface GameContext {
     gamemode: string;
     broadcast(): GameBroadcaster;
     broadcastMessage(text: string, color?: number, time?: number, id?: string): void;
+    recordKill?(killer: object): void;
     end(): void;
 }
