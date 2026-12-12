@@ -17,6 +17,8 @@ export const factorySpawnChance = 0.05;
 export const enableAchievements = true;
 /** Scoreboard update interval in ticks. */
 export const scoreboardUpdateInterval = 1 * tps;
+/** Interval between boss spawn attempts, in ticks. */
+export const bossSpawningInterval = 45 * 60 * tps;
 /** Maximum level available to player tanks. */
 export const maxPlayerLevel = 45;
 
